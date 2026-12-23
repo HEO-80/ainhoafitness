@@ -119,15 +119,21 @@
     });
   });
 
+  // Videos: drop cards without a real YouTube ID; show the section only if any card is left.
+  // Runs before gsap-animations.js, so GSAP never targets removed elements.
+  var videos = document.getElementById('videos');
+  if (videos) {
+    videos.querySelectorAll('.reel-btn').forEach(function(btn) {
+      if (!btn.dataset.yt || btn.dataset.yt.indexOf('REEMPLAZAR_') === 0) btn.closest('.reel').remove();
+    });
+    if (videos.querySelector('.reel')) videos.hidden = false;
+    else videos.remove();
+  }
+
   // Video facade: iframe created on click only
   document.querySelectorAll('.reel-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var id = btn.dataset.yt;
-      if (!id || id.indexOf('REEMPLAZAR_') === 0) {
-        var ph = btn.querySelector('.reel-ph');
-        if (ph) ph.textContent = 'Vídeo pendiente';
-        return;
-      }
       var frame = document.createElement('iframe');
       frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
       frame.title = btn.dataset.title || 'Vídeo';
