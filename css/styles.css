@@ -345,34 +345,23 @@ header {
   .hero-actions { flex-direction: column; }
 }
 
-/* ─── STATS BAR ────────────────────── */
-.stats-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px,100%), 1fr));
-  background: var(--af-alt);
-  border-bottom: 1px solid var(--af-line);
-  transition: background 0.3s;
+/* ─── DATOS ────────────────────────── */
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding: 26px max(clamp(20px, 5vw, 72px), calc((100% - 1296px) / 2));
+  list-style: none;
+  border-block: 1px solid var(--es-linea);
+  font-size: 16px;
+  color: var(--es-texto);
 }
-.stat-item {
-  padding: 34px 24px;
-  text-align: center;
-  border-right: 1px solid var(--af-line);
-  transition: background 0.3s;
-}
-.stat-item:last-child { border-right: none; }
-.stat-number {
-  font-family: 'Bebas Neue', 'Montserrat', sans-serif;
-  font-size: 42px;
-  font-weight: 400;
-  color: var(--af-pink);
-}
-.stat-label {
-  margin-top: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--af-pink);
+.datos li { display: flex; align-items: baseline; gap: 12px; }
+.datos strong { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; color: var(--es-tinta); }
+@media (max-width: 700px) {
+  .datos { flex-direction: column; }
+  .datos strong { min-width: 96px; }
 }
 
 /* ─── SECCIONES: base común ────────── */
@@ -392,59 +381,21 @@ section[id] { scroll-margin-top: 72px; }
 .enlace:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 
 /* ─── SOBRE MÍ ─────────────────────── */
-#sobre { background: var(--af-s-sobre); }
-.sobre-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
-  gap: clamp(36px, 6vw, 80px);
-  align-items: center;
+.sobre-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 4vw, 56px) clamp(40px, 7vw, 104px); }
+.sobre-title { grid-column: 1 / -1; font-size: clamp(60px, 12.4vw, 184px); line-height: 0.9; }
+.sobre-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.sobre-texto { align-self: end; max-width: 36em; font-size: 17px; line-height: 1.7; color: var(--es-texto); }
+.sobre-texto p + p { margin-top: 18px; }
+.sobre-texto .sobre-lead { margin-bottom: 26px; font-size: clamp(24px, 2.5vw, 34px); font-weight: 600; line-height: 1.25; color: var(--es-tinta); text-wrap: balance; }
+@media (min-width: 701px) {
+  /* En claro la portada ya lleva la foto a la izquierda: aquí cambia de lado */
+  [data-theme="light"] .sobre-grid { grid-template-columns: 7fr 5fr; }
+  [data-theme="light"] .sobre-foto { grid-column: 2; grid-row: 2; }
+  [data-theme="light"] .sobre-texto { grid-column: 1; grid-row: 2; }
 }
-.sobre-img-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 380px;
-  margin: 0 auto;
-}
-.sobre-img-wrap::before { display: none; }
-.sobre-accent { display: none; }
-.sobre-img-wrap img {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-  border-radius: 12px;
-}
-.sobre-title-cursive {
-  font-family: 'Allura', cursive;
-  font-style: normal;
-  text-transform: none;
-  letter-spacing: normal;
-  font-size: 1.5em;
-  color: var(--af-pink);
-  text-shadow: 0 0 12px rgba(242,46,154,0.55);
-}
-.sobre-bold {
-  margin: 22px 0 0;
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--af-ink);
-  font-weight: 600;
-}
-.sobre-body {
-  margin: 14px 0 0;
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--af-mut);
-}
-.sobre-divider {
-  margin: 16px 0 0;
-  padding-top: 16px;
-  border-top: 2px dotted var(--af-pink);
-  font-size: 15px;
-  line-height: 1.75;
-  color: var(--af-mut);
+@media (max-width: 700px) {
+  .sobre-grid { grid-template-columns: minmax(0, 1fr); }
+  .sobre-title { font-size: clamp(50px, 17vw, 110px); }
 }
 
 /* ─── COMPETICIÓN ──────────────────── */
