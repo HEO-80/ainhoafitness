@@ -438,50 +438,21 @@ section[id] { scroll-margin-top: 72px; }
 @media (max-width: 700px) { .fila { grid-template-columns: minmax(0, 1fr); } }
 
 /* ─── FILOSOFÍA ────────────────────── */
-.sec-filo {
-  background: var(--af-s-filo);
-  
-  border-top: 1px solid var(--af-line);
-  border-bottom: 1px solid var(--af-line);
-  position: relative;
-}
-.filo-quote {
-  margin: 0;
-  font-family: 'Bebas Neue', 'Montserrat', sans-serif;
-  font-weight: 400;
-  font-size: clamp(32px, 5vw, 58px);
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-.filo-sub {
-  margin: 20px 0 0;
-  font-size: clamp(16px, 1.8vw, 19px);
-  line-height: 1.6;
-  color: var(--af-mut);
-}
-.filo-divider {
+.filo {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: 26px;
+  min-height: 92svh;
+  padding: 72px clamp(20px, 5vw, 72px);
+  background: var(--es-fondo);
+  color: var(--es-tinta);
+  border-block: 1px solid var(--es-linea);
+  text-align: center;
 }
-.filo-dot-line {
-  width: 70px;
-  border-top: 2px dotted var(--af-pink);
-}
-.filo-heart {
-  color: var(--af-pink);
-  font-size: 16px;
-}
-.filo-name {
-  font-family: 'Allura', cursive;
-  font-size: 34px;
-  color: var(--af-ink);
-}
-
+.filo-frase { max-width: 7.2em; font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, min(21vw, 25svh), 250px); line-height: 0.92; text-wrap: balance; }
+.filo-sub { margin-top: 32px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--es-texto); }
+.filo-firma { margin-top: 12px; font-family: 'Allura', cursive; font-size: 52px; line-height: 1.2; color: var(--es-plata); }
 
 /* ─── MÉTODO ────────────────────────── */
 #metodo { background: var(--af-s-met); border-top: 1px solid var(--af-line); }
