@@ -87,7 +87,7 @@
   if (imcPesoEl) imcPesoEl.addEventListener('input', calcIMC);
   if (imcAltEl) imcAltEl.addEventListener('input', calcIMC);
 
-  // Accessible tabs (tienda and videos)
+  // Accessible tabs (tienda and extras)
   document.querySelectorAll('[role="tablist"]').forEach(function(list) {
     var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
     var select = function(tab) {
