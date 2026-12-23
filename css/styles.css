@@ -602,11 +602,14 @@ textarea.form-input { min-height: 140px; resize: vertical; line-height: 1.5; }
 .pie-inner { display: grid; grid-template-columns: 1fr auto; gap: 14px 40px; align-items: center; max-width: 1296px; margin: 0 auto; }
 .pie-marca { justify-self: start; color: var(--es-tinta); }
 .pie-marca:hover { color: var(--es-tinta); }
-.pie-rol { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--es-texto); }
-.pie-enlaces { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
+.pie-sub, .pie-copy { grid-column: 1; }
+.pie-enlaces { grid-column: 2; grid-row: 1 / 4; display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
 .pie-enlaces a { display: inline-block; padding: 6px 0; color: var(--es-tinta); }
 .pie-enlaces a:hover { text-decoration: underline; text-decoration-color: var(--es-plata); text-underline-offset: 6px; }
-@media (max-width: 900px) { .pie-inner { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .pie-inner { grid-template-columns: minmax(0, 1fr); }
+  .pie-enlaces { grid-column: 1; grid-row: auto; }
+}
 
 /* ─── AL PASAR EL RATÓN ────────────── */
 /* Usan translate y scale: transform queda para las entradas de GSAP */
