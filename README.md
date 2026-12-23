@@ -37,7 +37,7 @@ La web se plantea como una competición: fondo oscuro, un foco que se enciende y
 
 Esto es lo que se ha probado y con qué resultado. Las pruebas automáticas solo detectan una parte de los problemas, así que no equivalen a una auditoría completa.
 
-- **axe-core 4.14.1** (reglas WCAG 2.2 A y AA, y buenas prácticas): 0 fallos en oscuro y en claro, a 1440 y 390 px, con las pestañas, un vídeo y el menú móvil abiertos. Medido en local.
+- **axe-core 4.14.1** (reglas WCAG 2.2 A y AA, y buenas prácticas): 0 fallos en oscuro y en claro, a 1440 y 390 px, con las pestañas, un vídeo y el menú móvil abiertos. Repetido sobre la web publicada.
 - **Contraste:** los textos que axe no pudo decidir se revisaron midiendo los píxeles. El mínimo es 4,98:1 en texto normal y 4,62:1 en texto grande.
 - **Teclado:** la página se recorre entera en los dos sentidos, con el foco siempre visible. Incluye pestañas, menú móvil, vídeos y formulario.
 - **Movimiento reducido:** con `prefers-reduced-motion` no hay animaciones y todo el contenido se ve. También se ve sin JavaScript.
@@ -46,12 +46,12 @@ No se ha probado con lectores de pantalla.
 
 ### Lighthouse 13.9.1
 
-Medido en local, en una sola pasada:
+Medido sobre la [web publicada](https://heo-80.github.io/ainhoafitness/) el 23/12/2026, en una sola pasada. El rendimiento varía un poco de una a otra.
 
 | | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|
-| Oscuro, móvil | 99 | 100 | 100 | 100 |
-| Oscuro, ordenador | 100 | 100 | 100 | 100 |
+| Oscuro, móvil | 98 | 100 | 100 | 100 |
+| Oscuro, ordenador | 99 | 100 | 100 | 100 |
 | Claro, móvil | 96 | 100 | 100 | 100 |
 | Claro, ordenador | 100 | 100 | 100 | 100 |
 
