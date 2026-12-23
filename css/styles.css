@@ -115,6 +115,30 @@ header {
 [data-theme="light"] .toggle-pesa { display: none; }
 html:not(.js) .theme-toggle { display: none; }
 
+/* ─── CAMBIO DE TEMA ───────────────── */
+/* El tema nuevo se abre en círculo desde el botón, con el borde difuminado (ver js/main.js) */
+@property --foco-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.cambiando, .cambiando *, .cambiando *::before, .cambiando *::after { transition: none !important; }
+.cambiando .theme-toggle { view-transition-name: tema; }
+::view-transition { pointer-events: none; } /* el botón responde aunque el cambio no haya acabado */
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(circle at var(--foco-x) var(--foco-y), #000 calc(var(--foco-r) - 160px), transparent var(--foco-r));
+  mask-image: radial-gradient(circle at var(--foco-x) var(--foco-y), #000 calc(var(--foco-r) - 160px), transparent var(--foco-r));
+  animation: abrirFoco 0.8s cubic-bezier(0.4, 0.25, 0.55, 1) both;
+}
+@keyframes abrirFoco { from { --foco-r: 0px; } to { --foco-r: var(--foco-fin); } }
+/* El caballo y la pesa giran y se funden uno en otro */
+::view-transition-old(tema) { animation: iconoSale 0.8s cubic-bezier(0.3, 0.5, 0.3, 1) both; }
+::view-transition-new(tema) { animation: iconoEntra 0.8s cubic-bezier(0.3, 0.5, 0.3, 1) both; }
+@keyframes iconoSale { to { opacity: 0; transform: rotate(180deg); } }
+@keyframes iconoEntra { from { opacity: 0; transform: rotate(-180deg); } }
+/* Sin View Transitions: fundido */
+.velo-tema { position: fixed; inset: 0; z-index: 9999; opacity: 0; pointer-events: none; }
+.velo-dark { background: #0A090B; }
+.velo-light { background: #F3F2F5; }
+
 .nav-burger {
   display: none;
   flex-direction: column;

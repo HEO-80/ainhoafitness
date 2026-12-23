@@ -9,13 +9,79 @@
   }
   labelToggle();
 
-  toggle.addEventListener('click', function() {
-    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  // Theme change: the new theme opens in a circle from the button, like a spotlight
+  var tema = html.getAttribute('data-theme'); // the one asked for; the DOM may lag a frame behind
+  var turno = 0; // only the last click cleans up
+  var velo = null;
+  var BORDE = 160; // px of soft edge (same as in the CSS)
+
+  function aplicarTema() {
     html.classList.remove('encendido'); // the spotlight only turns on at page load
-    html.setAttribute('data-theme', next);
-    try { localStorage.setItem('af-theme', next); } catch (e) {}
+    html.setAttribute('data-theme', tema);
     labelToggle();
-    toggle.classList.add('girando');
+  }
+  function fotosPortada(t) {
+    return Array.from(document.querySelectorAll('.hero ' + (t === 'dark' ? '.foto-oscura' : '.foto-clara')));
+  }
+  function decodificar(img) {
+    img.loading = 'eager';
+    return img.decode ? img.decode().catch(function() {}) : Promise.resolve();
+  }
+
+  toggle.addEventListener('click', function() {
+    var mio = ++turno;
+    tema = tema === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('af-theme', tema); } catch (e) {}
+    html.classList.add('cambiando'); // no other colour transition meanwhile
+    function fin() {
+      if (mio !== turno) return;
+      void html.offsetWidth; // settle the new colours before transitions come back
+      html.classList.remove('cambiando');
+    }
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      aplicarTema();
+      return fin();
+    }
+    if (document.startViewTransition) {
+      var b = toggle.getBoundingClientRect();
+      var x = b.left + b.width / 2;
+      var y = b.top + b.height / 2;
+      var radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      html.style.setProperty('--foco-x', x + 'px');
+      html.style.setProperty('--foco-y', y + 'px');
+      html.style.setProperty('--foco-fin', Math.ceil(radio + BORDE) + 'px');
+      var cambio = document.startViewTransition(function() {
+        aplicarTema();
+        // Wait for the other cover photo, but never long enough to be noticed
+        return Promise.race([
+          Promise.all(fotosPortada(tema).map(decodificar)),
+          new Promise(function(listo) { setTimeout(listo, 250); })
+        ]);
+      });
+      cambio.ready.catch(function() {}); // skipped by another click
+      cambio.finished.then(fin, fin);
+      return;
+    }
+
+    // Without View Transitions: 400 ms fade through the new background
+    if (velo) velo.remove();
+    var capa = velo = document.createElement('div');
+    capa.className = 'velo-tema velo-' + tema;
+    document.body.appendChild(capa);
+    capa.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-in', fill: 'forwards' }).onfinish = function() {
+      if (mio !== turno) return;
+      aplicarTema();
+      toggle.classList.add('girando');
+      capa.animate({ opacity: [1, 0] }, { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = function() {
+        capa.remove();
+        fin();
+      };
+    };
+  });
+  // The other cover is fetched once the page has loaded, so the first change does not flicker
+  window.addEventListener('load', function() {
+    fotosPortada(tema === 'dark' ? 'light' : 'dark').forEach(decodificar);
   });
   toggle.addEventListener('animationend', function() { toggle.classList.remove('girando'); });
 
