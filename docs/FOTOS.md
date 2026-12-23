@@ -17,7 +17,7 @@ Formato WebP, calidad 80-86. Intenta que cada archivo no pase de 250 KB.
 
 - **Portada:** fondo oscuro y liso, porque en modo oscuro la foto se funde con el negro. Cuerpo entero, centrado, con un poco de aire sobre la cabeza. En el móvil se ve la mitad superior. El logo va abajo a la derecha: deja esa esquina libre.
 - **Sobre mí:** de medio cuerpo, con la cara en el tercio superior.
-- **Competición:** cuerpo entero, con la cara en el tercio superior y hacia el centro. En pantallas anchas el título tapa la parte baja y el borde izquierdo se oscurece. Sin contadores ni restos de capturas de pantalla.
+- **Competición:** cuerpo entero, con la cara en el tercio superior y hacia el centro. En pantallas anchas el título tapa la parte baja y el borde izquierdo se oscurece. Sin contadores ni restos de capturas de pantalla. Mejor con fondo oscuro: los bordes se funden con el negro de la sección. En la foto actual el fondo está oscurecido; Ainhoa está sin retocar.
 - **Extras:** el producto en el centro. En ordenador, bandas y botella se recortan casi a cuadrado.
 
 ## Fotos actuales por debajo del mínimo
@@ -28,7 +28,7 @@ Se ven bien, pero conviene cambiarlas cuando lleguen las nuevas:
 |---|---|---|
 | `foto-portada.webp` | 1194 × 1600 px (casi justo) | `Ainhoa1.jpeg` |
 | `foto-sobre-mi.webp` | 920 × 1150 px | `Ainhoa2.jpeg` |
-| `foto-competicion.webp` | 1028 × 1542 px | `IMG_20260626_110657.jpg` (captura de pantalla) |
+| `foto-competicion.webp` | 1046 × 1570 px | `IMG_20260626_110657.jpg` (captura de pantalla) |
 | `rec-proteina.webp` | 800 × 600 px | `rec-proteina.png` |
 
 La imagen que sale al compartir el enlace es `img/og-image.jpg` (1200 × 630 px, JPG) y se cambia igual.
