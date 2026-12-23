@@ -5,30 +5,50 @@
   gsap.registerPlugin(ScrollTrigger);
 
   var SCRUB = 0.4;
-  var ADELANTO = 100; // las entradas empiezan 100 px antes de que el elemento asome
-  var entradas = [];
+  var LLEGADA = 88; // % de la pantalla: la entrada empieza con el elemento ya dentro
+  var ENTRADA = { opacity: 0.25, y: 50 }; // nunca desde 0, para que no haya huecos
+  var pendientes = new Set(); // elementos que aún no han terminado de entrar
+  var vistos = new Set(); // cada elemento entra una sola vez
+  var unir = null;
   var lineaMetodo = null;
 
   function todos(sel) { return gsap.utils.toArray(sel); }
 
-  // Entrada única (0,6 s como mucho). Lo que ya está en pantalla o por encima no se anima.
-  function entrada(disparador, elementos, desde) {
-    if (disparador.getBoundingClientRect().top < window.innerHeight) return;
-    desde.paused = true;
-    desde.clearProps = 'transform,opacity'; // deja libres los efectos de :hover
-    var tween = gsap.from(elementos, desde);
-    entradas.push(tween);
-    ScrollTrigger.create({
-      trigger: disparador, start: 'top bottom+=' + ADELANTO, once: true,
-      // cuanto más rápido se baja, más corta es la entrada: así no se ven huecos
-      onEnter: function(st) { tween.timeScale(gsap.utils.clamp(1, 5, Math.abs(st.getVelocity()) / 300)).play(); }
+  // Al llegar un elemento a la pantalla pasa de `desde` a su sitio.
+  // Los que llegan a la vez lo hacen en cascada.
+  function entrada(elementos, desde, cascada) {
+    elementos = elementos.filter(function(el) {
+      var caja = el.getBoundingClientRect();
+      // Fuera los ya vistos, los de pestañas ocultas y los que ya están en pantalla
+      return !vistos.has(el) && caja.width && caja.top - (gsap.getProperty(el, 'y') || 0) > window.innerHeight * LLEGADA / 100;
     });
-    return tween;
+    if (!elementos.length) return;
+    gsap.set(elementos, desde);
+    elementos.forEach(function(el) { pendientes.add(el); });
+    ScrollTrigger.batch(elementos, {
+      // Se descuenta el desplazamiento inicial: cuenta el sitio real del elemento
+      start: function(st) { return 'top-=' + gsap.getProperty(st.trigger, 'y') + ' ' + LLEGADA + '%'; },
+      once: true,
+      onEnter: function(grupo) {
+        grupo = grupo.filter(function(el) { return pendientes.has(el) && !vistos.has(el); });
+        if (!grupo.length) return;
+        grupo.forEach(function(el) { vistos.add(el); });
+        gsap.to(grupo, {
+          opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: cascada || 0, ease: 'power2.out',
+          clearProps: 'transform,opacity' // deja libres los efectos de :hover
+        });
+      }
+    });
   }
 
   // Al saltar desde un enlace, todo aparece ya colocado
   function colocar() {
-    entradas.forEach(function(t) { t.progress(1); });
+    var elementos = Array.from(pendientes);
+    gsap.killTweensOf(elementos);
+    gsap.set(elementos, { clearProps: 'transform,opacity' });
+    elementos.forEach(function(el) { vistos.add(el); });
+    pendientes.clear();
+    if (unir) unir();
     if (lineaMetodo) {
       lineaMetodo.scrollTrigger.kill();
       lineaMetodo.progress(1);
@@ -78,29 +98,22 @@
     if (!ctx.conditions.movimiento) return;
     var ancho = ctx.conditions.ancho;
     var creados = [];
-    entradas = [];
 
     // ── Entradas ──
     var hola = document.querySelector('.sobre-title');
-    var unir = letras(hola);
-    if (!entrada(hola, hola.querySelectorAll('.letra'), {
-      opacity: 0, y: 40, rotateX: -90, duration: 0.35, stagger: { amount: 0.25 }, ease: 'back.out(1.7)', onComplete: unir
-    })) unir();
-
-    todos('.sec-title:not(.sobre-title), .comp-title').forEach(function(t) {
-      entrada(t, t, { opacity: 0, y: 30, duration: 0.6, ease: 'power3.out' });
-    });
-
-    // Cascada por filas, para que en móvil cada tarjeta entre a su tiempo
-    ['.planes', '.reels', '.recs'].forEach(function(sel) {
-      todos(sel).forEach(function(grupo) {
-        var filas = {};
-        Array.from(grupo.children).forEach(function(c) { (filas[c.offsetTop] = filas[c.offsetTop] || []).push(c); });
-        Object.keys(filas).forEach(function(y) {
-          entrada(filas[y][0], filas[y], { opacity: 0, y: 40, scale: 0.95, duration: 0.4, stagger: { amount: 0.2 }, ease: 'back.out(1.4)' });
-        });
+    if (!vistos.has(hola) && hola.getBoundingClientRect().top > window.innerHeight * LLEGADA / 100) {
+      var juntar = letras(hola);
+      var titulo = gsap.from(hola.querySelectorAll('.letra'), {
+        opacity: 0.25, y: 50, rotateX: -45, duration: 0.5, stagger: { amount: 0.3 }, ease: 'back.out(1.7)', paused: true,
+        onComplete: function() { if (unir) unir(); }
       });
-    });
+      unir = function() { unir = null; vistos.add(hola); titulo.kill(); juntar(); };
+      ScrollTrigger.create({ trigger: hola, start: 'top ' + LLEGADA + '%', once: true, onEnter: function() { titulo.play(); } });
+    }
+
+    entrada(todos('.sec-title:not(.sobre-title), .comp-title, .sobre-texto p, .comp-texto, .sec-desc, .videos-nota, .tabs, .planes-grupo, .tienda-note, .recs-nota, .contacto-datos > div, .contacto-form'), ENTRADA);
+    ['.fila', '.plan-card', '.reel', '.recs li'].forEach(function(sel) { entrada(todos(sel), ENTRADA, 0.12); });
+    entrada(todos('.sobre-foto img, .comp-foto img'), { scale: 1.08 });
 
     // ── Luz que acompaña al scroll ──
     todos('#servicios, #tienda, #contacto').forEach(function(sec) {
@@ -121,12 +134,6 @@
         opacity: 1, scaleX: 1, ease: 'none',
         scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top 50%', scrub: SCRUB }
       });
-    });
-
-    // ── Competición: la foto se acerca despacio ──
-    gsap.fromTo('.comp-foto img', { scale: 1 }, {
-      scale: 1.12, ease: 'none',
-      scrollTrigger: { trigger: '.comp', start: 'top bottom', end: 'bottom top', scrub: SCRUB }
     });
 
     // ── Frase: las palabras se iluminan una a una ──
@@ -154,7 +161,11 @@
     });
 
     return function() {
-      unir();
+      // Lo que ya ha entrado se queda en su sitio; lo demás se vuelve a preparar
+      gsap.killTweensOf(Array.from(pendientes));
+      gsap.set(Array.from(pendientes), { clearProps: 'transform,opacity' });
+      pendientes.clear();
+      if (unir) unir();
       frase.textContent = texto;
       creados.forEach(function(el) { el.remove(); });
       lineaMetodo = null;
