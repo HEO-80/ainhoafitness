@@ -73,17 +73,10 @@ header {
   background: var(--es-fondo);
   border-bottom: 1px solid var(--es-linea);
 }
-.header-logo {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--es-tinta);
-}
+.header-logo { color: var(--es-tinta); }
 .header-logo:hover { color: var(--es-tinta); }
-.logo-ainhoa { font-family: 'Allura', cursive; font-size: 38px; color: var(--es-precio); }
-.logo-villalba { font-family: 'Bebas Neue', sans-serif; font-size: 25px; letter-spacing: 0.06em; }
+.firma { font-family: 'Allura', cursive; font-size: clamp(32px, 9.6vw, 40px); line-height: 1; white-space: nowrap; }
+.firma-ainhoa { color: var(--es-precio); }
 
 .header-nav {
   display: flex;
@@ -524,7 +517,9 @@ textarea.form-input { min-height: 140px; resize: vertical; line-height: 1.5; }
 /* ─── PIE ──────────────────────────── */
 .pie { padding: 48px clamp(20px, 5vw, 72px); border-top: 1px solid var(--es-linea); font-size: 15px; line-height: 1.6; color: var(--es-texto); }
 .pie-inner { display: grid; grid-template-columns: 1fr auto; gap: 14px 40px; align-items: center; max-width: 1296px; margin: 0 auto; }
-.pie-marca { display: flex; align-items: baseline; gap: 10px; color: var(--es-tinta); line-height: 1; }
+.pie-marca { justify-self: start; color: var(--es-tinta); }
+.pie-marca:hover { color: var(--es-tinta); }
+.pie-rol { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--es-texto); }
 .pie-enlaces { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; }
 .pie-enlaces a { display: inline-block; padding: 6px 0; color: var(--es-tinta); }
 .pie-enlaces a:hover { text-decoration: underline; text-decoration-color: var(--es-plata); text-underline-offset: 6px; }
