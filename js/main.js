@@ -40,14 +40,23 @@
     a.addEventListener('click', function() { headerNav.classList.remove('open'); });
   });
 
-  // Contact form (demo)
+  // Contact form: opens WhatsApp with the message already written
   document.getElementById('contactForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    document.getElementById('formSuccess').style.display = 'block';
-    this.reset();
-    setTimeout(function() {
-      document.getElementById('formSuccess').style.display = 'none';
-    }, 5000);
+    var f = this.elements;
+    var servicio = f.servicio.value ? f.servicio.options[f.servicio.selectedIndex].text : 'Sin especificar';
+    var texto = [
+      'Hola Ainhoa, vengo de la web.',
+      '',
+      'Nombre: ' + f.nombre.value.trim(),
+      'Email: ' + f.email.value.trim(),
+      'Servicio: ' + servicio,
+      'Mensaje: ' + f.mensaje.value.trim()
+    ].join('\n');
+    var url = 'https://wa.me/34626582377?text=' + encodeURIComponent(texto);
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = url; // popup blocked
   });
 
   // IMC calculator (live)

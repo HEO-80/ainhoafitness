@@ -1507,15 +1507,6 @@ select.form-input option { background: var(--af-card); color: var(--af-ink); }
 }
 .btn-submit:hover { background: var(--af-pink2); transform: translateY(-2px); }
 
-.form-success {
-  display: none;
-  background: rgba(127,191,164,0.15);
-  border: 1px solid #7FBFA4;
-  border-radius: 2px;
-  padding: 1.2rem 1.5rem;
-  font-size: 0.9rem;
-  color: #7FBFA4;
-}
 
 /* ─── FOOTER ────────────────────────── */
 footer {
