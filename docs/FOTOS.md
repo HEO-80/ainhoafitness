@@ -27,7 +27,7 @@ Se ven bien, pero conviene cambiarlas cuando lleguen las nuevas:
 | Archivo | Tamaño actual | Original |
 |---|---|---|
 | `foto-portada.webp` | 1194 × 1600 px (casi justo) | `Ainhoa1.jpeg` |
-| `foto-sobre-mi.webp` | 800 × 1000 px | `Ainhoa2.jpeg` |
+| `foto-sobre-mi.webp` | 920 × 1150 px | `Ainhoa2.jpeg` |
 | `foto-competicion.webp` | 1028 × 1542 px | `IMG_20260626_110657.jpg` (captura de pantalla) |
 | `rec-proteina.webp` | 800 × 600 px | `rec-proteina.png` |
 
