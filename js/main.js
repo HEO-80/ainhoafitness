@@ -1,43 +1,37 @@
 (function() {
-  // Theme toggle
+  // Theme toggle (the initial theme is set inline in <head>)
   var html = document.documentElement;
   var toggle = document.getElementById('themeToggle');
-  var logoIcon = document.querySelector('.af-logo-icon');
-  var saved = localStorage.getItem('af-theme');
-  if (!saved) {
-    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  html.setAttribute('data-theme', saved);
+  var toggleText = toggle.querySelector('.theme-toggle-text');
 
-  function toggleTheme() {
+  function labelToggle() {
+    var other = html.getAttribute('data-theme') === 'dark' ? 'claro' : 'oscuro';
+    toggle.setAttribute('aria-label', 'Cambiar a modo ' + other);
+    toggleText.textContent = 'Modo ' + other;
+  }
+  labelToggle();
+
+  toggle.addEventListener('click', function() {
     var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.classList.remove('encendido'); // the spotlight only turns on at page load
     html.setAttribute('data-theme', next);
-    localStorage.setItem('af-theme', next);
-  }
-
-  toggle.addEventListener('click', toggleTheme);
-  if (logoIcon) {
-    logoIcon.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      toggleTheme();
-    });
-  }
-
-  // Header scroll
-  var header = document.getElementById('siteHeader');
-  window.addEventListener('scroll', function() {
-    header.classList.toggle('scrolled', window.scrollY > 60);
+    try { localStorage.setItem('af-theme', next); } catch (e) {}
+    labelToggle();
   });
 
   // Burger menu
   var burger = document.getElementById('burger');
   var headerNav = document.getElementById('headerNav');
-  burger.addEventListener('click', function() {
-    headerNav.classList.toggle('open');
-  });
+  function setMenu(open) {
+    headerNav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  burger.addEventListener('click', function() { setMenu(!headerNav.classList.contains('open')); });
   headerNav.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() { headerNav.classList.remove('open'); });
+    a.addEventListener('click', function() { setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && headerNav.classList.contains('open')) { setMenu(false); burger.focus(); }
   });
 
   // Contact form: opens WhatsApp with the message already written
