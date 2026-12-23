@@ -88,6 +88,7 @@ header {
 .header-nav {
   display: flex;
   align-items: center;
+  margin-left: auto;
   gap: clamp(16px, 2.2vw, 32px);
 }
 .header-nav a {
@@ -98,23 +99,28 @@ header {
 .header-nav a:not(.btn-principal):hover { text-decoration: underline; text-decoration-color: var(--es-plata); text-underline-offset: 6px; }
 .header-nav .btn-principal { padding: 11px 18px; font-size: 14px; font-weight: 700; color: #fff; }
 
+/* Pesa sobre blanco en oscuro; caballo sobre negro en claro */
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 44px;
-  min-height: 44px;
-  justify-content: center;
-  background: none;
-  border: 0;
-  color: var(--es-tinta);
-  font: 500 15px 'Montserrat', system-ui, sans-serif;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--es-accion);
+  border-radius: 50%;
   cursor: pointer;
 }
-@media (min-width: 901px) { .theme-toggle { margin: 0 -11px 0 -8px; } }
-.theme-toggle svg { width: 22px; height: 22px; transition: transform 0.4s ease; }
-[data-theme="light"] .theme-toggle svg { transform: rotate(180deg); }
-.theme-toggle-text { display: none; }
+[data-theme="light"] .theme-toggle { background: #000; }
+.theme-toggle.girando { animation: girar 0.5s ease-out; }
+@keyframes girar { from { transform: rotate(-360deg); } }
+.toggle-caballo { display: none; width: 100%; height: 100%; object-fit: cover; }
+.toggle-pesa { width: 26px; height: 26px; fill: none; stroke: #C22A7E; stroke-width: 2.4; stroke-linecap: round; }
+[data-theme="light"] .toggle-caballo { display: block; }
+[data-theme="light"] .toggle-pesa { display: none; }
+html:not(.js) .theme-toggle { display: none; }
 
 .nav-burger {
   display: none;
@@ -245,7 +251,9 @@ header {
 .encendido .hero-logo::after { animation: destelloLogo 1.4s ease-in-out 1.6s; }
 
 @media (max-width: 900px) {
-  .nav-burger { display: flex; }
+  .nav-burger { display: flex; order: 1; }
+  .theme-toggle { margin-left: auto; }
+  header { gap: 12px; }
   .header-nav {
     position: absolute;
     top: 100%;
@@ -261,11 +269,9 @@ header {
   .js .header-nav:not(.open) { display: none; }
   html:not(.js) header { position: static; height: auto; flex-wrap: wrap; padding-top: 16px; }
   html:not(.js) .header-nav { position: static; width: 100%; }
-  html:not(.js) :is(.nav-burger, .theme-toggle) { display: none; }
+  html:not(.js) .nav-burger { display: none; }
   .header-nav a:not(.btn-principal) { padding: 14px 0; font-size: 18px; border-bottom: 1px solid var(--es-linea); }
   .header-nav .btn-principal { margin-top: 20px; padding: 16px; font-size: 16px; }
-  .theme-toggle { margin-top: 10px; font-size: 16px; }
-  .theme-toggle-text { display: inline; }
 
   .hero-inner { flex-direction: column; align-items: stretch; height: auto; min-height: 0; max-height: none; padding-bottom: 48px; }
   .hero-text { order: 2; max-width: none; margin-top: -44px; }

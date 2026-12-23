@@ -2,12 +2,10 @@
   // Theme toggle (the initial theme is set inline in <head>)
   var html = document.documentElement;
   var toggle = document.getElementById('themeToggle');
-  var toggleText = toggle.querySelector('.theme-toggle-text');
 
   function labelToggle() {
     var other = html.getAttribute('data-theme') === 'dark' ? 'claro' : 'oscuro';
     toggle.setAttribute('aria-label', 'Cambiar a modo ' + other);
-    toggleText.textContent = 'Modo ' + other;
   }
   labelToggle();
 
@@ -17,7 +15,9 @@
     html.setAttribute('data-theme', next);
     try { localStorage.setItem('af-theme', next); } catch (e) {}
     labelToggle();
+    toggle.classList.add('girando');
   });
+  toggle.addEventListener('animationend', function() { toggle.classList.remove('girando'); });
 
   // Burger menu
   var burger = document.getElementById('burger');
