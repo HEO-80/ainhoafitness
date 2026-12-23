@@ -16,11 +16,11 @@
   <link rel="canonical" href="https://heo-80.github.io/ainhoafitness/" />
   <title>Ainhoa Fitness | Entrenamiento & Nutrición</title>
   <script>
-    // Antes de pintar: tema guardado (o el del sistema) y foco de portada, que se enciende una sola vez
+    // Antes de pintar: tema guardado (oscuro por defecto) y foco de portada, que se enciende una sola vez
     (function(d) {
       var t = null;
       try { t = localStorage.getItem('af-theme'); } catch (e) {}
-      d.setAttribute('data-theme', t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      d.setAttribute('data-theme', t || 'dark');
       d.classList.add('js', 'encendido');
     })(document.documentElement);
   </script>
@@ -29,8 +29,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="img/af-horse.png" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
 
@@ -83,24 +81,24 @@
 
   <!-- STATS BAR -->
   <div class="stats-bar">
-    <div class="stat-item reveal">
+    <div class="stat-item">
       <div class="stat-number" data-count="10">10</div>
       <div class="stat-label">Años de experiencia</div>
     </div>
-    <div class="stat-item reveal">
+    <div class="stat-item">
       <div class="stat-number">100%</div>
       <div class="stat-label">Planes personalizados</div>
     </div>
-    <div class="stat-item reveal">
+    <div class="stat-item">
       <div class="stat-number">Online</div>
       <div class="stat-label">Desde cualquier lugar</div>
     </div>
   </div>
 
   <!-- SOBRE MÍ -->
-  <section class="sec" id="sobre" data-glow="1">
+  <section class="sec" id="sobre">
     <div class="inner sobre-grid">
-      <div class="sobre-img-wrap reveal">
+      <div class="sobre-img-wrap">
         <div class="af-glow-card" style="aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--af-line)">
           <img src="img/ainhoa-escenario-azul.png" alt="Ainhoa en escenario" loading="lazy" />
         </div>
@@ -116,25 +114,25 @@
   </section>
 
   <!-- COMPETICIÓN -->
-  <section class="sec sec-comp" id="competicion" data-glow="2">
+  <section class="sec sec-comp" id="competicion">
     <div class="inner">
-      <div class="center reveal">
+      <div class="center">
         <img src="img/af-horse.png" alt="" class="comp-horse" loading="lazy" />
         <p class="eyebrow">Competición</p>
         <h2 class="sec-title">Campeona <span class="comp-title-cursive">Bikini Fitness</span></h2>
         <p class="sec-desc">Competir en campeonatos de culturismo es la satisfacción de dar tu 100%, de ver hasta dónde eres capaz de llegar, superar tus límites y demostrarte a ti misma que <strong style="font-weight:800;letter-spacing:0.04em;color:var(--af-pink)">TODO ESFUERZO TIENE SU RECOMPENSA.</strong></p>
       </div>
       <div class="comp-gallery">
-        <div class="af-glow-card reveal">
+        <div class="af-glow-card">
           <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=70&fit=crop" alt="Competidora bikini fitness en escenario" loading="lazy" />
         </div>
-        <div class="af-glow-card reveal">
+        <div class="af-glow-card">
           <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70&fit=crop" alt="Entrenamiento de fitness" loading="lazy" />
         </div>
-        <div class="af-glow-card reveal">
+        <div class="af-glow-card">
           <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=70&fit=crop" alt="Press de banca en gimnasio" loading="lazy" />
         </div>
-        <div class="af-glow-card reveal">
+        <div class="af-glow-card">
           <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=600&q=70&fit=crop" alt="Atleta de fitness posando" loading="lazy" />
         </div>
       </div>
@@ -142,27 +140,27 @@
   </section>
 
   <!-- SERVICIOS -->
-  <section class="sec" id="servicios" data-glow="3">
+  <section class="sec" id="servicios">
     <div class="inner">
-      <div class="center reveal">
+      <div class="center">
         <p class="eyebrow">Lo que ofrezco</p>
         <h2 class="sec-title">Servicios</h2>
         <p class="sec-desc">Cada persona es diferente. Por eso trabajo con un enfoque 100% individualizado, escuchando tus objetivos, tu historia y tu estilo de vida.</p>
       </div>
       <div class="servicios-grid">
-        <div class="servicio-card af-glow-card reveal">
+        <div class="servicio-card af-glow-card">
           <div class="servicio-num">01</div>
           <div class="servicio-icon">╫</div>
           <h3 class="servicio-title">Plan de Entrenamiento</h3>
           <p class="servicio-desc">Rutinas adaptadas a tu nivel, objetivos y disponibilidad. Seguimiento quincenal con ajustes continuos para que nunca te estanques.</p>
         </div>
-        <div class="servicio-card af-glow-card reveal">
+        <div class="servicio-card af-glow-card">
           <div class="servicio-num">02</div>
           <div class="servicio-icon">⊕</div>
           <h3 class="servicio-title">Plan de Nutrición</h3>
           <p class="servicio-desc">Dietas personalizadas sin restricciones rotundas. Aprenderemos a comer bien sin renunciar a lo que te gusta, de forma progresiva y real.</p>
         </div>
-        <div class="servicio-card af-glow-card reveal">
+        <div class="servicio-card af-glow-card">
           <div class="servicio-num">03</div>
           <div class="servicio-icon">⊛</div>
           <h3 class="servicio-title">Pack Integral Online</h3>
@@ -173,12 +171,12 @@
   </section>
 
   <!-- FILOSOFÍA -->
-  <section class="sec sec-filo" id="filosofia" data-glow="4">
+  <section class="sec sec-filo" id="filosofia">
     <div style="max-width:880px;margin:0 auto;text-align:center;position:relative">
-      <p class="eyebrow reveal">Mi filosofía</p>
-      <blockquote class="filo-quote reveal">"Todo esfuerzo tiene su <span style="color:var(--af-pink)">recompensa</span>"</blockquote>
-      <p class="filo-sub reveal">Sé fiel y constante y los resultados llegarán solos.</p>
-      <div class="filo-divider reveal">
+      <p class="eyebrow">Mi filosofía</p>
+      <blockquote class="filo-quote">"Todo esfuerzo tiene su <span style="color:var(--af-pink)">recompensa</span>"</blockquote>
+      <p class="filo-sub">Sé fiel y constante y los resultados llegarán solos.</p>
+      <div class="filo-divider">
         <span class="filo-dot-line"></span>
         <span class="filo-heart">♥</span>
         <span class="filo-name">Ainhoa</span>
@@ -189,30 +187,30 @@
   </section>
 
   <!-- MÉTODO -->
-  <section class="sec" id="metodo" data-glow="5">
+  <section class="sec" id="metodo">
     <div class="inner-narrow">
-      <div class="center reveal">
+      <div class="center">
         <p class="eyebrow">Cómo trabajamos</p>
         <h2 class="sec-title">El método <span class="metodo-title-cursive">Ainhoa</span></h2>
         <p class="sec-desc">Un proceso adaptado a ti pensado para que encuentres la motivación y la disciplina necesaria para cumplir tus objetivos.</p>
       </div>
       <div class="metodo-grid">
-        <div class="metodo-step af-glow-card reveal">
+        <div class="metodo-step af-glow-card">
           <div class="step-num">1</div>
           <h4 class="step-title">Primera consulta</h4>
           <p class="step-desc">Hacemos una pequeña entrevista donde hablamos sobre tus necesidades y qué quieres conseguir. Incluida en los packs de servicios.</p>
         </div>
-        <div class="metodo-step af-glow-card reveal">
+        <div class="metodo-step af-glow-card">
           <div class="step-num">2</div>
           <h4 class="step-title">Plan personalizado</h4>
           <p class="step-desc">Diseño tu plan personalizado 100% y adaptado a ti.</p>
         </div>
-        <div class="metodo-step af-glow-card reveal">
+        <div class="metodo-step af-glow-card">
           <div class="step-num">3</div>
           <h4 class="step-title">Te acompaño</h4>
           <p class="step-desc">Te acompaño desde el comienzo resolviendo posibles dudas.</p>
         </div>
-        <div class="metodo-step af-glow-card reveal">
+        <div class="metodo-step af-glow-card">
           <div class="step-num">4</div>
           <h4 class="step-title">Seguimiento continuo</h4>
           <p class="step-desc">Revisiones quincenales y ajustes del plan para que siempre avances.</p>
@@ -224,7 +222,7 @@
     <div class="sec-videos" id="videos" hidden>
       <div class="inner-narrow">
         <div class="vid-header">
-          <div class="vid-header-text reveal">
+          <div class="vid-header-text">
             <p class="eyebrow">En vídeo</p>
             <h3 class="vid-title">Mira cómo se entrena</h3>
           </div>
@@ -232,7 +230,7 @@
 
         <div>
           <div class="reels">
-            <article class="reel reveal">
+            <article class="reel">
               <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_5" data-title="Press militar" aria-label="Reproducir vídeo: Press militar">
                 <div class="reel-thumb">
                   <img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=600&q=70&fit=crop" alt="Press militar" loading="lazy" />
@@ -246,7 +244,7 @@
                 </div>
               </button>
             </article>
-            <article class="reel reveal">
+            <article class="reel">
               <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_6" data-title="Calentamiento 5 min" aria-label="Reproducir vídeo: Calentamiento 5 min">
                 <div class="reel-thumb">
                   <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70&fit=crop" alt="Calentamiento 5 min" loading="lazy" />
@@ -260,7 +258,7 @@
                 </div>
               </button>
             </article>
-            <article class="reel reveal">
+            <article class="reel">
               <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_11" data-title="Press de banca" aria-label="Reproducir vídeo: Press de banca">
                 <div class="reel-thumb">
                   <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=70&fit=crop" alt="Press de banca" loading="lazy" />
@@ -274,7 +272,7 @@
                 </div>
               </button>
             </article>
-            <article class="reel reveal">
+            <article class="reel">
               <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_12" data-title="Curl de bíceps" aria-label="Reproducir vídeo: Curl de bíceps">
                 <div class="reel-thumb">
                   <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=70&fit=crop" alt="Curl de bíceps" loading="lazy" />
@@ -296,15 +294,15 @@
   </section>
 
   <!-- TIENDA -->
-  <section class="sec" id="tienda" data-glow="6">
+  <section class="sec" id="tienda">
     <div class="inner">
-      <div class="center reveal">
+      <div class="center">
         <p class="eyebrow">Tienda</p>
         <h2 class="sec-title">Elige tu punto de partida</h2>
         <p class="sec-desc">Packs de entrenamiento y nutrición, online o presencial. Escríbeme por WhatsApp o desde el formulario y lo cerramos juntas.</p>
       </div>
 
-      <div class="tabs-center reveal">
+      <div class="tabs-center">
         <div class="tabs" role="tablist" aria-label="Categorías de la tienda">
           <button class="tab" type="button" role="tab" id="tab-planes" aria-controls="panel-planes" aria-selected="true">Packs</button>
           <button class="tab" type="button" role="tab" id="tab-guias" aria-controls="panel-guias" aria-selected="false" tabindex="-1">Guías digitales</button>
@@ -316,7 +314,7 @@
         <!-- Online -->
         <div class="shop-section-label"><span>Online</span><span class="dotline"></span></div>
         <div class="plans-grid">
-          <div class="plan-card reveal">
+          <div class="plan-card">
             <div class="plan-tag">Entrenamiento personalizado</div>
             <h3 class="plan-name">Tabla de entrenamiento</h3>
             <div class="plan-price-row">
@@ -333,7 +331,7 @@
               <a class="btn-form" href="#contacto">Usar el formulario</a>
             </div>
           </div>
-          <div class="plan-card reveal">
+          <div class="plan-card">
             <div class="plan-tag">Nutrición personalizada</div>
             <h3 class="plan-name">Plan nutricional</h3>
             <div class="plan-price-row">
@@ -350,7 +348,7 @@
               <a class="btn-form" href="#contacto">Usar el formulario</a>
             </div>
           </div>
-          <div class="plan-card plan-highlight reveal">
+          <div class="plan-card plan-highlight">
             <span class="plan-badge">Más completo</span>
             <div class="plan-tag">Entrenamiento + nutrición</div>
             <h3 class="plan-name">Pack integral online</h3>
@@ -373,7 +371,7 @@
         <!-- Presencial -->
         <div class="shop-section-label" style="margin-top:48px"><span>Presencial · Zaragoza capital</span><span class="dotline"></span></div>
         <div class="plans-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
-          <div class="plan-card reveal">
+          <div class="plan-card">
             <div class="plan-tag">Sesión suelta</div>
             <h3 class="plan-name">Sesión de entrenamiento presencial</h3>
             <div class="plan-price-row">
@@ -390,7 +388,7 @@
               <a class="btn-form" href="#contacto">Usar el formulario</a>
             </div>
           </div>
-          <div class="plan-card plan-highlight reveal">
+          <div class="plan-card plan-highlight">
             <span class="plan-badge">Recomendado</span>
             <div class="plan-tag">Bono</div>
             <h3 class="plan-name">Bono de 10 sesiones de entrenamiento</h3>
@@ -414,7 +412,7 @@
       <!-- Guías digitales -->
       <div class="tab-panel" id="panel-guias" role="tabpanel" aria-labelledby="tab-guias" hidden>
         <div class="shop-grid">
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Portada de la guía</div>
             <div class="shop-card-body">
               <div class="shop-card-format">PDF · 48 páginas</div>
@@ -426,7 +424,7 @@
               </div>
             </div>
           </div>
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Portada de la guía</div>
             <div class="shop-card-body">
               <div class="shop-card-format">PDF · 30 recetas</div>
@@ -438,7 +436,7 @@
               </div>
             </div>
           </div>
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Portada de la guía</div>
             <div class="shop-card-body">
               <div class="shop-card-format">Excel + Notion</div>
@@ -450,7 +448,7 @@
               </div>
             </div>
           </div>
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Portada de la guía</div>
             <div class="shop-card-body">
               <div class="shop-card-format">PDF + vídeos</div>
@@ -468,7 +466,7 @@
       <!-- Material -->
       <div class="tab-panel" id="panel-material" role="tabpanel" aria-labelledby="tab-material" hidden>
         <div class="shop-grid">
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Foto del producto</div>
             <div class="shop-card-body">
               <h3 class="shop-card-title">Bandas de resistencia</h3>
@@ -479,7 +477,7 @@
               </div>
             </div>
           </div>
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Foto del producto</div>
             <div class="shop-card-body">
               <h3 class="shop-card-title">Camiseta Ainhoa</h3>
@@ -490,7 +488,7 @@
               </div>
             </div>
           </div>
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Foto del producto</div>
             <div class="shop-card-body">
               <h3 class="shop-card-title">Botella 750 ml</h3>
@@ -501,7 +499,7 @@
               </div>
             </div>
           </div>
-          <div class="shop-card reveal">
+          <div class="shop-card">
             <div class="shop-card-img">Foto del producto</div>
             <div class="shop-card-body">
               <h3 class="shop-card-title">Proteína whey 1 kg</h3>
@@ -515,14 +513,14 @@
         </div>
       </div>
 
-      <p class="tienda-note reveal">Todos los pedidos se gestionan por WhatsApp o formulario. Sin pagos online.</p>
+      <p class="tienda-note">Todos los pedidos se gestionan por WhatsApp o formulario. Sin pagos online.</p>
     </div>
   </section>
 
   <!-- EXTRAS: RECOMENDADOS + CALCULADORA IMC -->
-  <section class="sec" id="recomendados" data-glow="7">
+  <section class="sec" id="recomendados">
     <div class="inner" style="max-width:960px">
-      <div class="center reveal">
+      <div class="center">
         <p class="eyebrow">Extras</p>
         <h2 class="sec-title">Herramientas y recomendados</h2>
       </div>
@@ -533,21 +531,21 @@
 
       <div class="tab-panel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
         <div class="recs-grid">
-          <div class="rec-card af-glow-card reveal">
+          <div class="rec-card af-glow-card">
             <div class="rec-card-img"><img src="img/rec-proteina.png" alt="Proteína Whey" loading="lazy" /></div>
             <div class="rec-card-body">
               <h3 class="rec-card-title">Proteína Whey</h3>
               <p class="rec-card-desc">Mi suplemento base</p>
             </div>
           </div>
-          <div class="rec-card af-glow-card reveal">
+          <div class="rec-card af-glow-card">
             <div class="rec-card-img"><img src="img/rec-bandas.png" alt="Bandas elásticas" loading="lazy" /></div>
             <div class="rec-card-body">
               <h3 class="rec-card-title">Bandas elásticas</h3>
               <p class="rec-card-desc">Para casa o gym</p>
             </div>
           </div>
-          <div class="rec-card af-glow-card reveal">
+          <div class="rec-card af-glow-card">
             <div class="rec-card-img"><img src="img/rec-botella.png" alt="Botella 1L" loading="lazy" /></div>
             <div class="rec-card-body">
               <h3 class="rec-card-title">Botella 1L</h3>
@@ -560,12 +558,12 @@
 
       <div class="tab-panel" id="panel-imc" role="tabpanel" aria-labelledby="tab-imc" hidden>
         <div class="imc-grid">
-          <div class="reveal">
+          <div>
             <p class="eyebrow">Herramienta</p>
             <h2 class="sec-title">Calculadora <span style="color:var(--af-pink)">IMC</span></h2>
             <p class="sec-desc">Introduce tu peso y altura para conocer tu índice de masa corporal. Es orientativo: no tiene en cuenta tu masa muscular.</p>
           </div>
-          <div class="imc-calc reveal">
+          <div class="imc-calc">
             <div class="imc-inputs">
               <label class="imc-label">Peso (kg)
                 <input class="imc-input" type="number" id="imcPeso" min="25" max="300" step="0.1" inputmode="decimal" placeholder="60" />
@@ -586,9 +584,9 @@
   </section>
 
   <!-- CONTACTO -->
-  <section class="sec" id="contacto" data-glow="8">
+  <section class="sec" id="contacto">
     <div class="contacto-grid">
-      <div class="reveal">
+      <div>
         <p class="eyebrow">Hablemos</p>
         <h2 class="sec-title">¿Lista para empezar?</h2>
         <p class="sec-desc">Cuéntame tu objetivo y te ayudo a ver qué servicio encaja mejor contigo. La primera consulta está incluida en los packs de servicios.</p>
@@ -617,7 +615,7 @@
         </div>
       </div>
 
-      <div class="contacto-form-wrap reveal">
+      <div class="contacto-form-wrap">
         <form class="contacto-form" id="contactForm">
           <h3 style="margin:0 0 4px;font-size:18px;font-weight:700">Formulario de solicitud</h3>
           <div class="form-row">
@@ -671,6 +669,5 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/gsap-animations.js"></script>
 </body>
 </html>

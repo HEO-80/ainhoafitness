@@ -91,10 +91,6 @@
         t.tabIndex = on ? 0 : -1;
         var panel = document.getElementById(t.getAttribute('aria-controls'));
         panel.hidden = !on;
-        if (on && typeof gsap !== 'undefined') {
-          var els = panel.querySelectorAll('.reveal');
-          if (els.length) gsap.fromTo(els, { opacity: 0, y: 20 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.06, ease: 'power2.out', overwrite: true });
-        }
       });
     };
     list.addEventListener('click', function(e) {
@@ -114,7 +110,6 @@
   });
 
   // Videos: drop cards without a real YouTube ID; show the section only if any card is left.
-  // Runs before gsap-animations.js, so GSAP never targets removed elements.
   var videos = document.getElementById('videos');
   if (videos) {
     videos.querySelectorAll('.reel-btn').forEach(function(btn) {
@@ -139,23 +134,4 @@
       btn.replaceWith(frame);
     });
   });
-
-  // Counter animation for stats
-  var statNumbers = document.querySelectorAll('.stat-number[data-count]');
-  var statObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) {
-        var target = parseInt(e.target.dataset.count);
-        var current = 0;
-        var step = Math.ceil(target / 40);
-        var timer = setInterval(function() {
-          current += step;
-          if (current >= target) { current = target; clearInterval(timer); }
-          e.target.textContent = current;
-        }, 30);
-        statObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  statNumbers.forEach(function(el) { statObserver.observe(el); });
 })();
