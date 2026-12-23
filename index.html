@@ -435,64 +435,56 @@
   </section>
 
   <!-- EXTRAS: RECOMENDADOS + CALCULADORA IMC -->
-  <section class="sec" id="recomendados">
-    <div class="inner" style="max-width:960px">
-      <div class="center">
-        <p class="eyebrow">Extras</p>
+  <section class="sec extras" id="recomendados">
+    <div class="inner">
+      <div class="extras-cab">
         <h2 class="sec-title">Herramientas y recomendados</h2>
-      </div>
-      <div class="extras-tabs" role="tablist" aria-label="Extras">
-        <button class="extras-tab" type="button" role="tab" id="tab-rec" aria-controls="panel-rec" aria-selected="true">Mis imprescindibles</button>
-        <button class="extras-tab" type="button" role="tab" id="tab-imc" aria-controls="panel-imc" aria-selected="false" tabindex="-1">Calculadora IMC</button>
+        <div class="tabs" role="tablist" aria-label="Extras">
+          <button class="tab" type="button" role="tab" id="tab-rec" aria-controls="panel-rec" aria-selected="true">Mis imprescindibles</button>
+          <button class="tab" type="button" role="tab" id="tab-imc" aria-controls="panel-imc" aria-selected="false" tabindex="-1">Calculadora IMC</button>
+        </div>
       </div>
 
       <div class="tab-panel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
-        <div class="recs-grid">
-          <div class="rec-card af-glow-card">
-            <div class="rec-card-img"><img src="img/rec-proteina.png" alt="Proteína Whey" loading="lazy" /></div>
-            <div class="rec-card-body">
-              <h3 class="rec-card-title">Proteína Whey</h3>
-              <p class="rec-card-desc">Mi suplemento base</p>
-            </div>
-          </div>
-          <div class="rec-card af-glow-card">
-            <div class="rec-card-img"><img src="img/rec-bandas.png" alt="Bandas elásticas" loading="lazy" /></div>
-            <div class="rec-card-body">
-              <h3 class="rec-card-title">Bandas elásticas</h3>
-              <p class="rec-card-desc">Para casa o gym</p>
-            </div>
-          </div>
-          <div class="rec-card af-glow-card">
-            <div class="rec-card-img"><img src="img/rec-botella.png" alt="Botella 1L" loading="lazy" /></div>
-            <div class="rec-card-body">
-              <h3 class="rec-card-title">Botella 1L</h3>
-              <p class="rec-card-desc">Hidratación siempre</p>
-            </div>
-          </div>
-        </div>
-        <p style="font-size:12px;color:var(--af-mut3);margin-top:16px;text-align:center;font-style:italic">Enlaces a productos próximamente</p>
+        <ul class="recs">
+          <li>
+            <img src="img/rec-proteina.webp" width="800" height="600" alt="" loading="lazy" />
+            <h3>Proteína Whey</h3>
+            <p>Mi suplemento base</p>
+          </li>
+          <li>
+            <img src="img/rec-bandas.webp" width="800" height="600" alt="" loading="lazy" />
+            <h3>Bandas elásticas</h3>
+            <p>Para casa o gym</p>
+          </li>
+          <li>
+            <img src="img/rec-botella.webp" width="800" height="600" alt="" loading="lazy" />
+            <h3>Botella 1L</h3>
+            <p>Hidratación siempre</p>
+          </li>
+        </ul>
+        <p class="recs-nota">Enlaces a productos próximamente</p>
       </div>
 
       <div class="tab-panel" id="panel-imc" role="tabpanel" aria-labelledby="tab-imc" hidden>
-        <div class="imc-grid">
+        <div class="imc">
           <div>
-            <p class="eyebrow">Herramienta</p>
-            <h2 class="sec-title">Calculadora <span style="color:var(--af-pink)">IMC</span></h2>
+            <h3 class="imc-title">Calculadora IMC</h3>
             <p class="sec-desc">Introduce tu peso y altura para conocer tu índice de masa corporal. Es orientativo: no tiene en cuenta tu masa muscular.</p>
           </div>
-          <div class="imc-calc">
-            <div class="imc-inputs">
-              <label class="imc-label">Peso (kg)
-                <input class="imc-input" type="number" id="imcPeso" min="25" max="300" step="0.1" inputmode="decimal" placeholder="60" />
+          <div>
+            <div class="form-row">
+              <label class="form-label">Peso (kg)
+                <input class="form-input" type="number" id="imcPeso" min="25" max="300" step="0.1" inputmode="decimal" placeholder="60" />
               </label>
-              <label class="imc-label">Altura (cm)
-                <input class="imc-input" type="number" id="imcAltura" min="100" max="230" step="1" inputmode="numeric" placeholder="165" />
+              <label class="form-label">Altura (cm)
+                <input class="form-input" type="number" id="imcAltura" min="100" max="230" step="1" inputmode="numeric" placeholder="165" />
               </label>
             </div>
-            <div class="imc-result" aria-live="polite">
+            <p class="imc-result" aria-live="polite">
               <span class="imc-val" id="imcVal">—</span>
               <span class="imc-cat" id="imcCat">Introduce tus datos</span>
-            </div>
+            </p>
             <p class="imc-warn">Orientativo. El IMC no distingue músculo de grasa y no sustituye una valoración profesional.</p>
           </div>
         </div>
