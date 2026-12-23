@@ -196,6 +196,19 @@ html:not(.js) .theme-toggle { display: none; }
 #recomendados .luz { --luz-en: 74% 50%; --orbe-x: 16%; --orbe-y: 58%; }
 #contacto .luz { --luz-en: 24% 50%; --orbe-x: 82%; --orbe-y: 52%; }
 
+/* Los crea js/escena.js: foco que recorre la sección y borde superior que se enciende */
+.foco {
+  left: 50%;
+  top: 0;
+  width: min(1100px, 130%);
+  height: 560px;
+  -webkit-mask-image: radial-gradient(closest-side, var(--caida));
+  mask-image: radial-gradient(closest-side, var(--caida));
+  background: var(--grano), rgba(226, 52, 143, calc(var(--orbe) * 0.9));
+}
+.borde { position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--es-accion) 30%, var(--es-accion) 70%, transparent); pointer-events: none; }
+.letra, .palabra { display: inline-block; }
+
 /* ─── PORTADA ──────────────────────── */
 .hero {
   position: relative;
@@ -280,7 +293,7 @@ html:not(.js) .theme-toggle { display: none; }
 /* El foco se enciende una sola vez al cargar. Sin animación, la portada ya está iluminada. */
 @keyframes encenderHaz { 0%, 18% { opacity: 0; } 24% { opacity: 0.7; } 30% { opacity: 0.12; } 100% { opacity: 1; } }
 @keyframes encenderFoto { 0%, 18% { filter: brightness(0.22); } 24% { filter: brightness(0.7); } 30% { filter: brightness(0.32); } 100% { filter: brightness(1); } }
-@keyframes destelloLogo { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+@keyframes destelloLogo { from { transform: translateX(-130%); } 16%, to { transform: translateX(130%); } }
 .encendido[data-theme="dark"] .hero-haz { animation: encenderHaz 1.7s ease-out both; }
 .encendido[data-theme="dark"] .hero-foto-marco img { animation: encenderFoto 1.7s ease-out both; }
 .hero-logo::after {
@@ -291,7 +304,7 @@ html:not(.js) .theme-toggle { display: none; }
   mix-blend-mode: overlay;
   transform: translateX(-130%);
 }
-.encendido .hero-logo::after { animation: destelloLogo 1.4s ease-in-out 1.6s; }
+.js .hero-logo::after { animation: destelloLogo 9s ease-in-out 1.6s infinite; }
 
 @media (max-width: 900px) {
   .nav-burger { display: flex; order: 1; }
@@ -585,11 +598,28 @@ textarea.form-input { min-height: 140px; resize: vertical; line-height: 1.5; }
 .pie-enlaces a:hover { text-decoration: underline; text-decoration-color: var(--es-plata); text-underline-offset: 6px; }
 @media (max-width: 900px) { .pie-inner { grid-template-columns: minmax(0, 1fr); } }
 
+/* ─── AL PASAR EL RATÓN ────────────── */
+/* Usan translate y scale: transform queda para las entradas de GSAP */
+.btn-principal, .btn-secundario { transition: background-color 0.25s ease, box-shadow 0.35s ease, translate 0.25s ease; }
+.plan-card { transition: border-color 0.3s ease, box-shadow 0.4s ease, translate 0.3s ease; }
+.reel, .reel-play, .reel-btn img, .recs img { transition: translate 0.3s ease, scale 0.5s ease, background-color 0.25s ease; }
+.reel-marco, .recs-foto { overflow: hidden; }
+@media (hover: hover) {
+  :is(.btn-principal, .btn-secundario):hover { translate: 0 -2px; }
+  .plan-card:hover { translate: 0 -6px; border-color: var(--es-accion); box-shadow: 0 0 36px rgba(226, 60, 150, 0.24); }
+  .plan-highlight:hover { box-shadow: 0 0 56px rgba(226, 60, 150, 0.42); }
+  .reel:hover { translate: 0 -4px; }
+  .reel-btn:hover img, .recs li:hover img { scale: 1.04; }
+  .reel-btn:hover .reel-play { scale: 1.1; }
+}
+
 /* ─── REDUCED MOTION ──────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important; /* sin animación, la portada ya está iluminada */
     transition-duration: 0.01ms !important;
+    translate: none !important;
+    scale: none !important;
   }
   html { scroll-behavior: auto; }
 }
