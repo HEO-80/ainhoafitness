@@ -417,20 +417,20 @@ section[id] { scroll-margin-top: 72px; }
   .pasos h3::before { margin-bottom: 6px; font-size: 44px; }
 }
 
-/* ─── VÍDEOS (ocultos hasta tener IDs reales) ── */
-.videos { margin-top: clamp(64px, 8vw, 112px); }
-.vid-title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(38px, 4.4vw, 64px); line-height: 1; }
-.reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px 20px; margin-top: 32px; }
-.reel { position: relative; }
-.reel-btn { display: block; width: 100%; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.reel-thumb { position: relative; }
-.reel-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-.reel-play-icon { position: absolute; inset: 0; display: grid; place-items: center; }
-.reel-play-circle { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--es-accion); color: #fff; }
-.reel-dur { position: absolute; top: 10px; right: 10px; padding: 4px 8px; background: rgba(10, 9, 11, 0.8); color: #fff; font-size: 13px; }
-.reel-info { display: flex; flex-direction: column; margin-top: 14px; }
-.reel-name { order: -1; font-size: 18px; font-weight: 700; }
-.reel-tag, .reel-note { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--es-texto); }
+/* ─── VÍDEOS ───────────────────────── */
+.videos { border-top: 1px solid var(--es-linea); }
+.videos-nota { margin-top: 16px; font-size: 16px; line-height: 1.6; color: var(--es-texto); }
+.reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 20px; margin-top: 44px; }
+.reel-marco { position: relative; aspect-ratio: 16 / 10; background: #0A090B; }
+.reel-marco :is(img, video, iframe) { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.reel-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; background: none; border: 0; cursor: pointer; }
+.reel-play { position: absolute; left: 20px; bottom: 20px; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--es-accion); color: #fff; transition: background-color 0.25s ease; }
+.reel-btn:hover .reel-play { background: var(--es-accion-hover); }
+.reel-dur { position: absolute; right: 14px; bottom: 14px; padding: 4px 9px; border-radius: 4px; background: rgba(10, 9, 11, 0.82); color: #fff; font: 600 14px 'Montserrat', system-ui, sans-serif; }
+.reel h3 { margin-top: 18px; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.reel p { margin-top: 6px; font-size: 16px; line-height: 1.55; color: var(--es-texto); }
+html:not(.js) :is(.reel-play, .reel-dur) { display: none; }
+@media (max-width: 700px) { .reels { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 
 /* ─── PACKS Y TIENDA ───────────────── */
 #tienda { border-top: 1px solid var(--es-linea); }

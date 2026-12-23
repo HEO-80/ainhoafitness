@@ -163,77 +163,58 @@
         </li>
       </ol>
     </div>
+  </section>
 
-    <!-- VIDEOS (dentro de método). Oculta hasta que algún data-yt tenga un ID real: main.js la muestra. -->
-    <div class="videos" id="videos" hidden>
-      <div class="inner">
-        <div class="vid-header">
-          <div class="vid-header-text">
-            <h3 class="vid-title">Mira cómo se entrena</h3>
+  <!-- VÍDEOS. Clips de muestra; con un ID real de YouTube en data-yt se usa ese. Ver docs/VIDEOS.md -->
+  <section class="sec videos" id="videos">
+    <div class="inner">
+      <h2 class="sec-title">Ejercicios básicos</h2>
+      <p class="videos-nota" id="videosNota">Vídeos de muestra. Pronto, los de Ainhoa.</p>
+      <div class="reels">
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_5" data-video="video/press-hombro-maquina.mp4" data-title="Press de hombro en máquina" aria-label="Reproducir vídeo: Press de hombro en máquina">
+              <img src="video/press-hombro-maquina.webp" width="960" height="600" alt="Mujer haciendo press de hombro sentada en una máquina" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:09</span>
+            </button>
           </div>
-        </div>
-
-        <div>
-          <div class="reels">
-            <article class="reel">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_5" data-title="Press militar" aria-label="Reproducir vídeo: Press militar">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=600&q=70&fit=crop" alt="Press militar" width="600" height="400" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle" aria-hidden="true">▶</span></div>
-                  <span class="reel-dur">0:47</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Hombro</div>
-                  <div class="reel-name">Press militar</div>
-                  <div class="reel-note">Errores típicos de trayectoria y respiración.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_6" data-title="Calentamiento 5 min" aria-label="Reproducir vídeo: Calentamiento 5 min">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70&fit=crop" alt="Calentamiento 5 min" width="600" height="400" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle" aria-hidden="true">▶</span></div>
-                  <span class="reel-dur">4:58</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Movilidad</div>
-                  <div class="reel-name">Calentamiento 5 min</div>
-                  <div class="reel-note">La rutina con la que empiezo cada sesión.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_11" data-title="Press de banca" aria-label="Reproducir vídeo: Press de banca">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=70&fit=crop" alt="Press de banca" width="600" height="400" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle" aria-hidden="true">▶</span></div>
-                  <span class="reel-dur">0:50</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Pecho</div>
-                  <div class="reel-name">Press de banca</div>
-                  <div class="reel-note">Agarre, arco y trayectoria de la barra.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_12" data-title="Curl de bíceps" aria-label="Reproducir vídeo: Curl de bíceps">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=70&fit=crop" alt="Curl de bíceps" width="600" height="400" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle" aria-hidden="true">▶</span></div>
-                  <span class="reel-dur">0:35</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Bíceps</div>
-                  <div class="reel-name">Curl de bíceps</div>
-                  <div class="reel-note">Control del movimiento y contracción máxima.</div>
-                </div>
-              </button>
-            </article>
+          <h3>Press de hombro en máquina</h3>
+          <p>Hombro. Espalda pegada al respaldo y subida controlada.</p>
+        </article>
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_6" data-video="video/salto-comba.mp4" data-title="Salto a la comba" aria-label="Reproducir vídeo: Salto a la comba">
+              <img src="video/salto-comba.webp" width="960" height="600" alt="Mujer saltando a la comba en un gimnasio" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:10</span>
+            </button>
           </div>
-        </div>
-
+          <h3>Salto a la comba</h3>
+          <p>Calentamiento. Saltos bajos y muñecas sueltas para entrar en calor.</p>
+        </article>
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_11" data-video="video/jalon-al-pecho.mp4" data-title="Jalón al pecho" aria-label="Reproducir vídeo: Jalón al pecho">
+              <img src="video/jalon-al-pecho.webp" width="960" height="600" alt="Mujer de espaldas haciendo jalón al pecho en polea" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:11</span>
+            </button>
+          </div>
+          <h3>Jalón al pecho</h3>
+          <p>Espalda. Lleva los codos hacia abajo y vuelve despacio.</p>
+        </article>
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_12" data-video="video/curl-biceps.mp4" data-title="Curl de bíceps" aria-label="Reproducir vídeo: Curl de bíceps">
+              <img src="video/curl-biceps.webp" width="960" height="600" alt="Mujer haciendo curl de bíceps alterno con mancuernas" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:13</span>
+            </button>
+          </div>
+          <h3>Curl de bíceps</h3>
+          <p>Bíceps. Control del movimiento y contracción máxima.</p>
+        </article>
       </div>
     </div>
   </section>

@@ -109,29 +109,43 @@
     });
   });
 
-  // Videos: drop cards without a real YouTube ID; show the section only if any card is left.
-  var videos = document.getElementById('videos');
-  if (videos) {
-    videos.querySelectorAll('.reel-btn').forEach(function(btn) {
-      if (!btn.dataset.yt || btn.dataset.yt.indexOf('REEMPLAZAR_') === 0) btn.closest('.reel').remove();
-    });
-    if (videos.querySelector('.reel')) videos.hidden = false;
-    else videos.remove();
-  }
-
-  // Video facade: iframe created on click only
-  document.querySelectorAll('.reel-btn').forEach(function(btn) {
+  // Videos: nothing is loaded until the button is pressed.
+  // A real YouTube ID in data-yt wins over the sample clip in data-video.
+  var reelBtns = document.querySelectorAll('.reel-btn');
+  var samples = 0;
+  reelBtns.forEach(function(btn) {
+    var yt = btn.dataset.yt && btn.dataset.yt.indexOf('REEMPLAZAR_') !== 0 ? btn.dataset.yt : '';
+    if (yt) {
+      var img = btn.querySelector('img');
+      img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(yt) + '/hqdefault.jpg';
+      img.alt = '';
+      btn.querySelector('.reel-dur').remove(); // it is the length of the sample clip
+    } else {
+      samples++;
+    }
     btn.addEventListener('click', function() {
-      var id = btn.dataset.yt;
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-      frame.title = btn.dataset.title || 'Vídeo';
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-      btn.parentElement.style.position = 'relative';
-      btn.parentElement.style.aspectRatio = '16/10';
-      btn.replaceWith(frame);
+      var player;
+      if (yt) {
+        player = document.createElement('iframe');
+        player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0';
+        player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        player.allowFullscreen = true;
+        player.title = btn.dataset.title;
+      } else {
+        player = document.createElement('video');
+        player.muted = player.loop = player.controls = player.playsInline = true;
+        player.setAttribute('playsinline', '');
+        player.setAttribute('aria-label', btn.dataset.title);
+        player.poster = btn.querySelector('img').src;
+        player.src = btn.dataset.video;
+        player.addEventListener('play', function() {
+          document.querySelectorAll('.reel-marco video').forEach(function(v) { if (v !== player) v.pause(); });
+        });
+      }
+      btn.replaceWith(player);
+      player.focus();
+      if (!yt) player.play().catch(function() {}); // if blocked, the controls are there
     });
   });
+  if (reelBtns.length && !samples) document.getElementById('videosNota').remove();
 })();
