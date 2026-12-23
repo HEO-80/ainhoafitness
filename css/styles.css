@@ -406,7 +406,10 @@ html:not(.js) .theme-toggle { display: none; }
 /* ─── SECCIONES: base común ────────── */
 .sec { padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 72px); background: var(--es-fondo); color: var(--es-tinta); }
 .sec .inner { max-width: 1296px; margin: 0 auto; }
-section[id] { scroll-margin-top: 72px; }
+section[id], main { scroll-margin-top: 72px; }
+/* Al recorrer la página con el teclado, el menú fijo no tapa lo que tiene el foco */
+:is(a, button, input, select, textarea, video) { scroll-margin-top: 92px; }
+main:focus { outline: none; } /* solo recibe el foco desde «Saltar al contenido» */
 .sec-title {
   font-family: 'Bebas Neue', 'Montserrat', sans-serif;
   font-weight: 400;
@@ -500,6 +503,8 @@ section[id] { scroll-margin-top: 72px; }
   text-align: center;
 }
 .filo-frase { max-width: 7.2em; font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, min(20vw, 25svh), 250px); line-height: 0.92; text-wrap: balance; }
+/* Las palabras solo se atenúan con la frase a punto de verse; el resto del tiempo se leen enteras */
+.filo-frase:not(.en-escena) span { opacity: 1 !important; }
 .filo-sub { margin-top: 32px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--es-texto); }
 .filo-firma { margin-top: 12px; font-family: 'Allura', cursive; font-size: 52px; line-height: 1.2; color: var(--es-plata); }
 

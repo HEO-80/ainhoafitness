@@ -96,6 +96,10 @@
   headerNav.querySelectorAll('a').forEach(function(a) {
     a.addEventListener('click', function() { setMenu(false); });
   });
+  // Tabbing out of the header closes the menu, so it never covers what has the focus
+  document.getElementById('siteHeader').addEventListener('focusout', function(e) {
+    if (e.relatedTarget && !this.contains(e.relatedTarget)) setMenu(false);
+  });
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && headerNav.classList.contains('open')) { setMenu(false); burger.focus(); }
   });
@@ -186,6 +190,7 @@
       img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(yt) + '/hqdefault.jpg';
       img.alt = '';
       btn.querySelector('.reel-dur').remove(); // it is the length of the sample clip
+      btn.setAttribute('aria-label', 'Reproducir vídeo: ' + btn.dataset.title);
     } else {
       samples++;
     }

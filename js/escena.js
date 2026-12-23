@@ -6,6 +6,7 @@
 
   var SCRUB = 0.4;
   var LLEGADA = 88; // % de la pantalla: la entrada empieza con el elemento ya dentro
+  var PREVIA = 150; // px antes de asomar en los que se prepara. Hasta entonces todo está a la vista (y con contraste)
   var ENTRADA = { opacity: 0.25, y: 50 }; // nunca desde 0, para que no haya huecos
   var pendientes = new Set(); // elementos que aún no han terminado de entrar
   var vistos = new Set(); // cada elemento entra una sola vez
@@ -23,8 +24,13 @@
       return !vistos.has(el) && caja.width && caja.top - (gsap.getProperty(el, 'y') || 0) > window.innerHeight * LLEGADA / 100;
     });
     if (!elementos.length) return;
-    gsap.set(elementos, desde);
-    elementos.forEach(function(el) { pendientes.add(el); });
+    elementos.forEach(function(el) {
+      pendientes.add(el);
+      ScrollTrigger.create({
+        trigger: el, start: 'top bottom+=' + PREVIA, once: true,
+        onEnter: function() { if (pendientes.has(el) && !vistos.has(el)) gsap.set(el, desde); }
+      });
+    });
     ScrollTrigger.batch(elementos, {
       // Se descuenta el desplazamiento inicial: cuenta el sitio real del elemento
       start: function(st) { return 'top-=' + gsap.getProperty(st.trigger, 'y') + ' ' + LLEGADA + '%'; },
@@ -48,6 +54,7 @@
     gsap.set(elementos, { clearProps: 'transform,opacity' });
     elementos.forEach(function(el) { vistos.add(el); });
     pendientes.clear();
+    vistos.add(document.querySelector('.sobre-title'));
     if (unir) unir();
     if (lineaMetodo) {
       lineaMetodo.scrollTrigger.kill();
@@ -102,13 +109,17 @@
     // ── Entradas ──
     var hola = document.querySelector('.sobre-title');
     if (!vistos.has(hola) && hola.getBoundingClientRect().top > window.innerHeight * LLEGADA / 100) {
-      var juntar = letras(hola);
-      var titulo = gsap.from(hola.querySelectorAll('.letra'), {
-        opacity: 0.25, y: 50, rotateX: -45, duration: 0.5, stagger: { amount: 0.3 }, ease: 'back.out(1.7)', paused: true,
-        onComplete: function() { if (unir) unir(); }
-      });
-      unir = function() { unir = null; vistos.add(hola); titulo.kill(); juntar(); };
-      ScrollTrigger.create({ trigger: hola, start: 'top ' + LLEGADA + '%', once: true, onEnter: function() { titulo.play(); } });
+      var titulo = null;
+      ScrollTrigger.create({ trigger: hola, start: 'top bottom+=' + PREVIA, once: true, onEnter: function() {
+        if (vistos.has(hola)) return;
+        var juntar = letras(hola);
+        titulo = gsap.from(hola.querySelectorAll('.letra'), {
+          opacity: 0.25, y: 50, rotateX: -45, duration: 0.5, stagger: { amount: 0.3 }, ease: 'back.out(1.7)', paused: true,
+          onComplete: function() { if (unir) unir(); }
+        });
+        unir = function() { unir = null; vistos.add(hola); titulo.kill(); juntar(); };
+      } });
+      ScrollTrigger.create({ trigger: hola, start: 'top ' + LLEGADA + '%', once: true, onEnter: function() { if (titulo) titulo.play(); } });
     }
 
     entrada(todos('.sec-title:not(.sobre-title), .comp-title, .sobre-texto p, .comp-texto, .sec-desc, .videos-nota, .tabs, .planes-grupo, .tienda-note, .recs-nota, .contacto-datos > div, .contacto-form'), ENTRADA);
@@ -142,6 +153,8 @@
     frase.innerHTML = texto.split(' ').map(function(p) { return '<span>' + p + '</span>'; }).join(' ');
     gsap.set(frase.children, { opacity: 0.14 });
     gsap.set('.filo .luz', { opacity: 0.2 });
+    // Fuera de pantalla la frase está encendida del todo (ver .filo-frase en el CSS)
+    ScrollTrigger.create({ trigger: frase, start: 'top bottom+=' + PREVIA, end: 'bottom top-=' + PREVIA, toggleClass: 'en-escena' });
     gsap.timeline({ scrollTrigger: { trigger: frase, start: 'top 78%', end: 'center 55%', scrub: SCRUB } })
       .to(frase.children, { opacity: 1, duration: 1, stagger: 0.8, ease: 'none' }, 0)
       .to('.filo .luz', { opacity: 1, duration: 4.2, ease: 'none' }, 0);
@@ -167,6 +180,7 @@
       pendientes.clear();
       if (unir) unir();
       frase.textContent = texto;
+      frase.classList.remove('en-escena');
       creados.forEach(function(el) { el.remove(); });
       lineaMetodo = null;
     };

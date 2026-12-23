@@ -1,261 +1,109 @@
-<div align="center">
+# Ainhoa Villalba · Bikini Fitness
 
-<br/>
+Web de Ainhoa Villalba, asesora de entrenamiento y nutrición deportiva y competidora de Bikini Fitness. Está pensada para quien busca un plan de entrenamiento o de nutrición, online o presencial en Zaragoza, y quiere conocerla, ver precios y escribirle por WhatsApp.
 
-# 🏋️‍♀️ Ainhoa Fitness — Landing Page
+**Ver la web: [heo-80.github.io/ainhoafitness](https://heo-80.github.io/ainhoafitness/)**
 
-**Landing page profesional para entrenadora personal y nutricionista deportiva.**
-Zero frameworks. Zero build tools. Solo HTML, CSS y JavaScript puro.
-
-<br/>
-
-[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-heo--80.github.io-E8623A?style=for-the-badge)](https://heo-80.github.io/ainhoafitness/)
-&nbsp;
-[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-181717?style=for-the-badge&logo=github)](https://github.com/HEO-80/ainhoafitness)
-
-<br/>
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=white)
-![Google Fonts](https://img.shields.io/badge/Google_Fonts-4285F4?style=flat-square&logo=google&logoColor=white)
-
-<br/>
-
-| Lighthouse | Score |
-|:---:|:---:|
-| ⚡ Performance | **97** |
-| ♿ Accessibility | **95** |
-| ✅ Best Practices | **96** |
-| 🔍 SEO | **91** |
-
-<br/>
-
-</div>
-
----
-
-## 📸 Preview
-
-| Dark mode | Light mode |
+| Oscuro | Claro |
 |---|---|
-| ![Dark](img/page/darkmode-10-13.png) | ![Light](img/page/light-10-13.png) |
+| ![Portada en modo oscuro: Ainhoa bajo un foco de luz](img/page/portada-oscuro.webp) | ![Portada en modo claro: Ainhoa en un estudio luminoso](img/page/portada-claro.webp) |
 
----
+<p>
+  <img src="img/page/movil-oscuro.webp" width="260" alt="Portada en el móvil, en modo oscuro" />
+  <img src="img/page/movil-claro.webp" width="260" alt="Portada en el móvil, en modo claro" />
+</p>
 
-## 🛠️ Tech Stack
+## Concepto: «el escenario»
 
-| Tecnología | Versión | Uso |
-|---|---|---|
-| **HTML5** | — | Estructura semántica (`<section>`, `<article>`, `<nav>`, `<footer>`) |
-| **CSS3** | — | Layout, animaciones, sistema de temas con custom properties |
-| **JavaScript** | ES6+ | Interactividad, validación, calculadora, navegación |
-| **GSAP** | 3.12.5 | Animaciones scroll (fade-in, parallax, stagger, SplitText) |
-| **ScrollTrigger** | 3.12.5 | Plugin GSAP — activa animaciones al entrar en viewport |
-| **Google Fonts** | — | Bebas Neue · Allura · Montserrat (400–800) |
-| **GitHub Pages** | — | Hosting y deploy estático |
+La web se plantea como una competición: fondo oscuro, un foco que se enciende y Ainhoa en el centro. La luz de escenario y el brillo de cristal de su logo son la firma visual, y el fucsia se reserva sobre todo para acciones, precios y su nombre. El modo claro lleva la misma idea a un estudio luminoso.
 
-> **Sin dependencias locales.** Sin Node, sin bundler, sin transpilador. Clonas, abres `index.html` y funciona.
+## Qué incluye
 
----
+- Presentación, competición, servicios, método, packs con precios y productos recomendados.
+- Vídeos de ejercicios que no se descargan hasta que se pulsan.
+- Calculadora de IMC.
+- Formulario que abre WhatsApp con el mensaje ya escrito. La web no guarda los datos ni cobra nada.
+- Modo oscuro, por defecto, y modo claro. Se recuerda el que elija cada persona.
 
-## ✨ Features
+## Tecnologías
 
-### Diseño y UX
+- **HTML, CSS y JavaScript**, sin frameworks ni proceso de compilación.
+- **[GSAP](https://gsap.com) 3.15.1 con ScrollTrigger**, incluido en el repositorio, para el movimiento ligado al scroll.
+- **View Transitions API**, para que el cambio de tema se abra en círculo desde el botón. Si el navegador no la admite, hace un fundido.
+- **Google Fonts:** Bebas Neue, Montserrat y Allura.
+- **GitHub Pages**, para publicarla desde `main`.
 
-- **Single page** — navegación por anclas con scroll suave
-- **Dark / Light mode** — toggle con persistencia en `localStorage` + transición suave (0.6s)
-- **100% responsive** — mobile-first con breakpoints para tablet y desktop
-- **Nav fija con blur** — efecto backdrop-filter al hacer scroll + menú hamburguesa en mobile
-- **Hero fullscreen** con imagen de fondo, overlay gradiente y CTAs prominentes
-- **Pricing cards** — planes online y presencial con badges "Recomendado" / "Más completo"
-- **Tabs accesibles** — secciones de vídeos, tienda y extras con `role="tablist"` + navegación por teclado
+## Accesibilidad
 
-### Animaciones GSAP + ScrollTrigger (11 efectos)
+Esto es lo que se ha probado y con qué resultado. Las pruebas automáticas solo detectan una parte de los problemas, así que no equivalen a una auditoría completa.
 
-| # | Efecto | Elemento | Detalle |
-|:---:|---|---|---|
-| 1 | Fade-in + slide-up | Todas las `<section>` | `opacity: 0→1`, `y: 60→0` |
-| 2 | Stagger cards | `.af-glow-card` | Cascada con `back.out(1.4)` |
-| 3 | Parallax hero | Imagen hero | `scrub: 0.5` |
-| 4 | Scale-in | Fotos de competición | `scale: 0.8→1` |
-| 5 | Títulos h2 | Encabezados de sección | Fade-in + slide-up individual |
-| 6 | CTA bounce | Botones de acción | `back.out(2)` |
-| 7 | Parallax logo | Logo header | Movimiento sutil en scroll |
-| 8 | 🔮 Glow orbs | `[data-glow]` sections | Esferas luminosas animadas con `hsl()` dinámico |
-| 9 | 🌈 Color morph borders | Cards con glow | Bordes con gradiente animado `conic-gradient` |
-| 10 | 🔦 Focal spotlight | Hero section | Foco circular que sigue el scroll |
-| 11 | ✍️ SplitText reveal | "Hola, soy Ainhoa" | Letra por letra con `rotateX(-90deg)` |
+- **axe-core 4.14.1** (reglas WCAG 2.2 A y AA, y buenas prácticas): 0 fallos en oscuro y en claro, a 1440 y 390 px, con las pestañas, un vídeo y el menú móvil abiertos. Medido en local.
+- **Contraste:** los textos que axe no pudo decidir se revisaron midiendo los píxeles. El mínimo es 4,98:1 en texto normal y 4,62:1 en texto grande.
+- **Teclado:** la página se recorre entera en los dos sentidos, con el foco siempre visible. Incluye pestañas, menú móvil, vídeos y formulario.
+- **Movimiento reducido:** con `prefers-reduced-motion` no hay animaciones y todo el contenido se ve. También se ve sin JavaScript.
 
-> **Nota:** Los efectos 8–11 representan técnicas avanzadas de GSAP con generación dinámica de DOM y propiedades CSS custom.
+No se ha probado con lectores de pantalla.
 
-### Efectos CSS puros
+### Lighthouse 13.9.1
 
-- **Hover glow** en cards — borde fucsia + `box-shadow`
-- **Hover logo** — `box-shadow` fucsia + `scale`
-- **Drawer slide-in** — `@keyframes drawerIn`
-- **Fade genérico** — `@keyframes fadeIn`
-- **Transición de tema** — `background-color 0.6s`, `color 0.4s`, `border-color 0.5s`
+Medido en local, en una sola pasada:
 
-### Interactividad (vanilla JS)
+| | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+|---|---|---|---|---|
+| Oscuro, móvil | 99 | 100 | 100 | 100 |
+| Oscuro, ordenador | 100 | 100 | 100 | 100 |
+| Claro, móvil | 96 | 100 | 100 | 100 |
+| Claro, ordenador | 100 | 100 | 100 | 100 |
 
-- **Toggle dark/light** con iconos SVG intercambiables (pesa = light, caballo = dark)
-- **Drawer lateral** para vídeos y contenido expandido
-- **Calculadora IMC** interactiva con resultado en tiempo real (`aria-live="polite"`)
-- **Formulario de contacto** con validación client-side y checkbox de privacidad
-- **Tabs** con navegación por teclado en vídeos, tienda y extras
-- **Menú hamburguesa** responsive
-
----
-
-## ♿ Accesibilidad · WCAG 2.1
-
-La página implementa buenas prácticas de accesibilidad web siguiendo las directrices WCAG 2.1:
-
-| Criterio | Implementación |
-|---|---|
-| **HTML semántico** | `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>` |
-| **Jerarquía de encabezados** | H1 → H2 → H3 → H4 en orden secuencial |
-| **Atributo `lang`** | `<html lang="es">` declarado en el documento |
-| **Skip to content** | Enlace oculto que aparece al tabular — salta al contenido principal |
-| **`aria-label`** | En botón hamburguesa, toggle de tema, botones de vídeo |
-| **`aria-live`** | Resultado de la calculadora IMC + confirmación de formulario (`role="status"`) |
-| **Tabs accesibles** | `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls` |
-| **Alt text descriptivo** | Hero: "Interior de gimnasio con equipamiento profesional de fitness" |
-| **Imágenes decorativas** | `alt=""` en iconos que no aportan información |
-| **`:focus-visible`** | Outline `2px solid var(--af-pink)` en todos los elementos interactivos |
-| **`prefers-reduced-motion`** | CSS desactiva transiciones + JS cancela todas las animaciones GSAP |
-| **`prefers-color-scheme`** | Tema inicial automático según preferencia del sistema (sin localStorage) |
-| **`loading="lazy"`** | Carga diferida en imágenes fuera del viewport |
-| **`rel="noopener"`** | En todos los enlaces externos (`target="_blank"`) |
-| **Meta description** | SEO optimizado + Open Graph tags para preview en LinkedIn/redes |
-| **Contraste** | Paleta diseñada para ratio mínimo AA en texto sobre fondo |
-| **`inputmode`** | `decimal` y `numeric` en la calculadora para teclado numérico en móvil |
-
-> **Lighthouse Accessibility: 95/100** — auditoría automatizada sobre la página en producción.
-
----
-
-## 🎨 Sistema de temas
-
-Dos modos completos gestionados con CSS custom properties:
-
-```css
-/* Dark (por defecto) */
---af-bg: #0e0e0e;
---af-ink: #f0ece6;
---af-pink: #d63384;
-
-/* Light */
---af-bg: #faf8f5;
---af-ink: #1a1a1a;
---af-pink: #c2185b;
-```
-
-- Toggle con botón fijo (pesa = light, caballo = dark)
-- Persistencia en `localStorage`
-- Transición suave entre modos: `background-color 0.6s`, `color 0.4s`
-
----
-
-## 🗂️ Arquitectura
-
-```
-ainhoafitness/
-├── index.html              # Documento principal (735 líneas)
-├── css/
-│   └── styles.css          # Estilos completos + accesibilidad (1645 líneas)
-├── js/
-│   ├── main.js             # Lógica: tema, tabs, formulario, IMC, drawer (152 líneas)
-│   └── gsap-animations.js  # 11 efectos GSAP + ScrollTrigger (230 líneas)
-├── img/
-│   ├── af-logo-brillos.png # Logo principal
-│   ├── af-horse.png        # Icono caballo (favicon + toggle)
-│   ├── ainhoa-*.png/jpeg   # Fotos de Ainhoa
-│   ├── rec-*.png           # Productos recomendados
-│   ├── Logos/              # Variantes del logo
-│   ├── page/               # Screenshots dark/light
-│   └── demo/               # Capturas de diseño y referencias
-├── GSAP_SCROLLTRIGGER.md                # Documentación técnica de animaciones
-├── EFECTO_GLOW_COLOR_MORPH.md           # Docs: glow orbs + color morph borders
-├── EFECTO_SPLITTEXT_REVEAL.md           # Docs: SplitText reveal animation
-└── README.md
-```
-
-**Total: ~2.762 líneas de código** · 4 archivos fuente · Sin dependencias locales
-
----
-
-## 📊 Lighthouse
-
-Auditoría ejecutada con Lighthouse 13.x sobre la página servida en local (imágenes externas de Unsplash excluidas del test de red):
-
-| Categoría | Score | Notas |
-|---|:---:|---|
-| ⚡ Performance | **97** | Sin frameworks, sin JS bundling, imágenes optimizadas |
-| ♿ Accessibility | **95** | ARIA, semántica, alt text, contraste |
-| ✅ Best Practices | **96** | HTTPS, `rel="noopener"`, sin errores críticos |
-| 🔍 SEO | **91** | Semántica, viewport, `lang`, headings, meta description, OG tags |
-
-### Mejoras identificadas
-
-- [x] Añadir `<meta name="description">` para SEO
-- [x] Open Graph tags para LinkedIn/redes
-- [ ] Revisar contraste en textos secundarios (ratio AA)
-- [ ] Corregir salto de heading en sección de vídeos
-
----
-
-## 🛣️ Roadmap
-
-- [x] Landing page v1 — HTML/CSS/JS puro con GSAP
-- [x] Sistema dark/light con persistencia
-- [x] Calculadora IMC interactiva
-- [x] Accesibilidad WCAG 2.1 (Lighthouse 95)
-- [x] Documentación técnica de animaciones GSAP
-- [x] Efectos visuales avanzados — glow orbs, color morph borders, focal spotlight
-- [x] SplitText reveal animation
-- [x] Skip-to-content + `:focus-visible` + `role="status"`
-- [x] `prefers-reduced-motion` — CSS + JS desactivan animaciones
-- [x] `prefers-color-scheme` — tema inicial según preferencia del sistema
-- [x] Open Graph tags para preview en LinkedIn/redes sociales
-- [x] Meta description SEO + alt text descriptivo en hero
-- [ ] Añadir fotos reales de Ainhoa (sustituir Unsplash)
-- [ ] Conectar formulario a Formspree o EmailJS
-- [ ] Sección de testimonios con slider
-- [ ] v2 — Migración a **Astro** + **Tailwind CSS** con componentes
-
----
-
-## 🚀 Deploy
-
-### Previsualizar en local
+## Ver la web en local
 
 ```bash
 git clone https://github.com/HEO-80/ainhoafitness.git
 cd ainhoafitness
-# Abrir index.html en el navegador — no necesita servidor
 ```
 
-### GitHub Pages
+Abre `index.html` en el navegador. No hay que instalar nada; solo las fuentes necesitan conexión.
 
-El proyecto está desplegado en GitHub Pages desde la rama `main`:
+## Estructura
 
-**Settings → Pages → Source: `main` / `root`**
+```
+ainhoafitness/
+├── index.html          Toda la página
+├── css/styles.css      Estilos y los dos temas
+├── js/
+│   ├── main.js         Tema, menú, pestañas, vídeos, IMC y formulario
+│   ├── escena.js       Movimiento con GSAP
+│   └── vendor/         GSAP y ScrollTrigger
+├── img/                Fotos, logos y productos
+│   └── page/           Capturas de este README
+├── video/              Clips de muestra y sus miniaturas
+├── docs/
+│   ├── FOTOS.md        Cómo cambiar cada foto: nombre, proporción y tamaño
+│   ├── VIDEOS.md       Procedencia de los clips y cómo poner los de Ainhoa
+│   └── …               Notas técnicas de los efectos de la versión anterior
+├── LICENSE
+└── README.md
+```
 
-🌐 **URL:** [heo-80.github.io/ainhoafitness](https://heo-80.github.io/ainhoafitness/)
+## Créditos
+
+Los vídeos de ejercicios son clips de muestra de [Pexels](https://www.pexels.com/license/). Las personas que aparecen no son Ainhoa ni tienen relación con ella.
+
+| Clip | Autor |
+|---|---|
+| [Press de hombro en máquina](https://www.pexels.com/video/intense-workout-session-on-gym-equipment-32239223/) | Igor Vieira |
+| [Salto a la comba](https://www.pexels.com/video/woman-jumping-rope-6389049/) | Tima Miroshnichenko |
+| [Jalón al pecho](https://www.pexels.com/video/a-working-out-at-the-gym-5983521/) | thiha-soe-2746200 |
+| [Curl de bíceps](https://www.pexels.com/video/a-woman-lifting-weights-6388424/) | Tima Miroshnichenko |
+
+## Licencia
+
+El **código** tiene licencia [MIT](LICENSE).
+
+**Las fotos, el logo y la marca son de Ainhoa Villalba y no se pueden reutilizar.** La licencia MIT no los cubre, ni tampoco los textos de la web. Si aprovechas el código, sustitúyelos por los tuyos.
+
+GSAP tiene su [propia licencia](https://gsap.com/standard-license), y los clips, la de Pexels.
 
 ---
 
-## 📄 Licencia
-
-MIT © [HEO-80](https://github.com/HEO-80)
-
----
-
-<div align="center">
-
-**Desarrollado por [HEO-80](https://github.com/HEO-80)** · HTML · CSS · JS · GSAP
-
-</div>
+Desarrollada por [HEO-80](https://github.com/HEO-80) con ayuda de [Claude Code](https://claude.com/claude-code).
