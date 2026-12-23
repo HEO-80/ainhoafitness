@@ -493,68 +493,46 @@
   </section>
 
   <!-- CONTACTO -->
-  <section class="sec" id="contacto">
-    <div class="contacto-grid">
+  <section class="sec contacto" id="contacto">
+    <div class="inner contacto-grid">
       <div>
-        <p class="eyebrow">Hablemos</p>
         <h2 class="sec-title">¿Lista para empezar?</h2>
         <p class="sec-desc">Cuéntame tu objetivo y te ayudo a ver qué servicio encaja mejor contigo. La primera consulta está incluida en los packs de servicios.</p>
-        <div class="contacto-info-items">
-          <a href="mailto:info@ainhoavillalba.com" class="contacto-info-item af-glow-card">
-            <span class="contacto-icon">@</span>
-            <div>
-              <div class="contacto-item-label">Email oficial</div>
-              <div class="contacto-item-value">info@ainhoavillalba.com</div>
-            </div>
-          </a>
-          <a href="https://wa.me/34626582377" target="_blank" rel="noopener" class="contacto-info-item af-glow-card">
-            <span class="contacto-icon">✆</span>
-            <div>
-              <div class="contacto-item-label">WhatsApp directo</div>
-              <div class="contacto-item-value">+34 626 58 23 77</div>
-            </div>
-          </a>
-          <a href="https://instagram.com/ainhoavillalba_bikini" target="_blank" rel="noopener" class="contacto-info-item af-glow-card">
-            <span class="contacto-icon">◎</span>
-            <div>
-              <div class="contacto-item-label">Instagram</div>
-              <div class="contacto-item-value">@ainhoavillalba_bikini</div>
-            </div>
-          </a>
+        <dl class="contacto-datos">
+          <div><dt>Email oficial</dt><dd><a class="enlace" href="mailto:info@ainhoavillalba.com">info@ainhoavillalba.com</a></dd></div>
+          <div><dt>WhatsApp directo</dt><dd><a class="enlace" href="https://wa.me/34626582377" target="_blank" rel="noopener">+34 626 58 23 77</a></dd></div>
+          <div><dt>Instagram</dt><dd><a class="enlace" href="https://instagram.com/ainhoavillalba_bikini" target="_blank" rel="noopener">@ainhoavillalba_bikini</a></dd></div>
+        </dl>
+      </div>
+      <form class="contacto-form" id="contactForm">
+        <h3>Formulario de solicitud</h3>
+        <div class="form-row">
+          <label class="form-label">Nombre
+            <input class="form-input" type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required />
+          </label>
+          <label class="form-label">Email
+            <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="tu@email.com" required />
+          </label>
         </div>
-      </div>
-
-      <div class="contacto-form-wrap">
-        <form class="contacto-form" id="contactForm">
-          <h3 style="margin:0 0 4px;font-size:18px;font-weight:700">Formulario de solicitud</h3>
-          <div class="form-row">
-            <label class="form-label">Nombre
-              <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
-            </label>
-            <label class="form-label">Email
-              <input class="form-input" type="email" id="email" name="email" placeholder="tu@email.com" required />
-            </label>
-          </div>
-          <label class="form-label">¿Qué te interesa?
-            <select class="form-input" id="servicio" name="servicio">
-              <option value="">Selecciona un servicio</option>
-              <option value="entrenamiento">Tabla de entrenamiento</option>
-              <option value="nutricion">Plan nutricional</option>
-              <option value="pack">Pack integral online</option>
-              <option value="presencial">Sesiones presenciales</option>
-              <option value="bono">Bono 10 sesiones</option>
-              <option value="guias">Guías digitales</option>
-              <option value="material">Material</option>
-              <option value="consulta">Solo quiero consultar</option>
-            </select>
-          </label>
-          <label class="form-label">Cuéntame tu objetivo
-            <textarea class="form-input" id="mensaje" name="mensaje" placeholder="¿Qué quieres conseguir? Cualquier detalle me ayuda a darte la mejor respuesta." required></textarea>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" id="privacyCheck" name="privacidad" required style="margin-top:3px;accent-color:var(--af-pink)"><span style="font-size:12px;color:var(--af-mut3)">He leído y acepto la política de privacidad y tratamiento de datos deportivos.</span></label>
-          <button type="submit" class="btn-submit" style="width:100%">Continuar en WhatsApp</button>
-        </form>
-      </div>
+        <label class="form-label">¿Qué te interesa?
+          <select class="form-input" id="servicio" name="servicio">
+            <option value="">Selecciona un servicio</option>
+            <option value="entrenamiento">Tabla de entrenamiento</option>
+            <option value="nutricion">Plan nutricional</option>
+            <option value="pack">Pack integral online</option>
+            <option value="presencial">Sesiones presenciales</option>
+            <option value="bono">Bono 10 sesiones</option>
+            <option value="guias">Guías digitales</option>
+            <option value="material">Material</option>
+            <option value="consulta">Solo quiero consultar</option>
+          </select>
+        </label>
+        <label class="form-label">Cuéntame tu objetivo
+          <textarea class="form-input" id="mensaje" name="mensaje" placeholder="¿Qué quieres conseguir? Cualquier detalle me ayuda a darte la mejor respuesta." required></textarea>
+        </label>
+        <label class="form-check"><input type="checkbox" id="privacyCheck" name="privacidad" required /> <span>He leído y acepto la política de privacidad y tratamiento de datos deportivos.</span></label>
+        <button type="submit" class="btn-principal">Continuar en WhatsApp</button>
+      </form>
     </div>
   </section>
 
