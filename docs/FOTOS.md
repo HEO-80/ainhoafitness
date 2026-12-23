@@ -5,6 +5,7 @@ Para cambiar una foto, sustituye el archivo de `img/` por otro **con el mismo no
 | Sección | Archivo | Proporción | Tamaño mínimo | Ideal |
 |---|---|---|---|---|
 | Portada | `img/foto-portada.webp` | 3:4 vertical | 1200 × 1600 px | 1500 × 2000 px |
+| Portada en claro | `img/foto-portada-clara.webp` | De cuerpo entero, recortada y sin fondo (WebP con transparencia) | 1400 px de alto | 2000 px de alto |
 | Sobre mí | `img/foto-sobre-mi.webp` | 4:5 vertical | 1080 × 1350 px | 1440 × 1800 px |
 | Competición | `img/foto-competicion.webp` | 2:3 vertical | 1200 × 1800 px | 1800 × 2700 px |
 | Extras: proteína | `img/rec-proteina.webp` | 4:3 horizontal | 1200 × 900 px | 1600 × 1200 px |

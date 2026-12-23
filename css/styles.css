@@ -278,17 +278,26 @@ html:not(.js) .theme-toggle { display: none; }
 }
 [data-theme="light"] .hero-haz { display: none; }
 
-/* Clara: página de revista, foto enmarcada a la izquierda y columna de texto */
-@media (min-width: 901px) {
-  [data-theme="light"] .hero-inner { justify-content: flex-end; }
-  [data-theme="light"] .hero-text { width: 54%; max-width: none; }
-  [data-theme="light"] .hero-foto { right: auto; left: clamp(20px, 5vw, 72px); top: 40px; bottom: 40px; max-width: 38%; aspect-ratio: 3 / 4; height: auto; }
-  [data-theme="light"] .hero-title { font-size: clamp(72px, min(10.4vw, 17.5svh), 156px); }
+/* Clara: la misma escena en un estudio blanco. Ainhoa va recortada, con foco suave y sombra en el suelo. */
+[data-theme="dark"] .foto-clara, [data-theme="light"] .foto-oscura { display: none !important; }
+[data-theme="light"] .hero {
+  background:
+    radial-gradient(38% 62% at 76% 40%, #fff, rgba(255, 255, 255, 0.7) 40%, transparent),
+    linear-gradient(#E6E3EA, #EFEDF2 60%, #F1EFF4 84%, #DFDBE4 89%, #E9E6ED);
 }
-[data-theme="light"] .hero-foto { padding: 12px; background: #fff; box-shadow: 0 0 0 1px var(--es-linea); }
-[data-theme="light"] .hero-foto-marco { overflow: hidden; }
-[data-theme="light"] .hero-logo { right: 24px; bottom: 24px; }
-[data-theme="light"] .hero-rol { padding-top: 20px; border-top: 1px solid var(--es-plata); }
+[data-theme="light"] .hero-foto-marco::before {
+  content: '';
+  position: absolute;
+  left: 20%;
+  bottom: 2.4%;
+  width: 62%;
+  height: 7%;
+  background: radial-gradient(closest-side at 44% 50%, rgba(35, 26, 42, 0.5), rgba(35, 26, 42, 0.2) 45%, transparent);
+}
+[data-theme="light"] .hero-foto-marco .foto-clara { position: absolute; left: 50%; bottom: 4.5%; width: auto; height: 90%; transform: translateX(-50%); }
+/* El logo está sobre negro: invertido y multiplicado queda en tinta sobre el fondo claro */
+[data-theme="light"] .hero-logo { mix-blend-mode: normal; }
+[data-theme="light"] .hero-logo::after { background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%); mix-blend-mode: normal; }
 
 /* El foco se enciende una sola vez al cargar. Sin animación, la portada ya está iluminada. */
 @keyframes encenderHaz { 0%, 18% { opacity: 0; } 24% { opacity: 0.7; } 30% { opacity: 0.12; } 100% { opacity: 1; } }
@@ -341,11 +350,11 @@ html:not(.js) .theme-toggle { display: none; }
   }
   .hero-haz { width: min(100%, 520px); }
   .hero-title { font-size: clamp(56px, 19.4vw, 132px); }
-  .hero-logo, [data-theme="light"] .hero-logo { right: 20px; bottom: 60px; width: 84px; }
-  [data-theme="light"] .hero-foto { margin: 20px 0 0; }
-  [data-theme="light"] .hero-foto-marco { background: #17141A; }
-  [data-theme="light"] .hero-logo { bottom: 24px; right: 22px; }
-  [data-theme="light"] .hero-text { margin-top: 28px; }
+  .hero-logo { right: 20px; bottom: 60px; width: 84px; }
+  [data-theme="light"] .hero { background: radial-gradient(90% 42% at 50% 24%, #fff, rgba(255, 255, 255, 0.7) 40%, transparent), linear-gradient(#E6E3EA, #EFEDF2 45%, var(--es-fondo) 70%); }
+  [data-theme="light"] .hero-foto-marco { -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); height: 100%; }
+  [data-theme="light"] .hero-foto-marco::before { display: none; }
+  [data-theme="light"] .hero-foto-marco .foto-clara { top: 5%; bottom: auto; height: 128%; }
 }
 @media (max-width: 480px) {
   .hero-actions { flex-direction: column; }
