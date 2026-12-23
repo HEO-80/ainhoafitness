@@ -1,43 +1,103 @@
 (function() {
-  // Theme toggle
+  // Theme toggle (the initial theme is set inline in <head>)
   var html = document.documentElement;
   var toggle = document.getElementById('themeToggle');
-  var logoIcon = document.querySelector('.af-logo-icon');
-  var saved = localStorage.getItem('af-theme');
-  if (!saved) {
-    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-  html.setAttribute('data-theme', saved);
 
-  function toggleTheme() {
-    var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('af-theme', next);
+  function labelToggle() {
+    var other = html.getAttribute('data-theme') === 'dark' ? 'claro' : 'oscuro';
+    toggle.setAttribute('aria-label', 'Cambiar a modo ' + other);
+  }
+  labelToggle();
+
+  // Theme change: the new theme opens in a circle from the button, like a spotlight
+  var tema = html.getAttribute('data-theme'); // the one asked for; the DOM may lag a frame behind
+  var turno = 0; // only the last click cleans up
+  var velo = null;
+  var BORDE = 160; // px of soft edge (same as in the CSS)
+
+  function aplicarTema() {
+    html.classList.remove('encendido'); // the spotlight only turns on at page load
+    html.setAttribute('data-theme', tema);
+    labelToggle();
+  }
+  function fotosPortada(t) {
+    return Array.from(document.querySelectorAll('.hero ' + (t === 'dark' ? '.foto-oscura' : '.foto-clara')));
+  }
+  function decodificar(img) {
+    img.loading = 'eager';
+    return img.decode ? img.decode().catch(function() {}) : Promise.resolve();
   }
 
-  toggle.addEventListener('click', toggleTheme);
-  if (logoIcon) {
-    logoIcon.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      toggleTheme();
-    });
-  }
+  toggle.addEventListener('click', function() {
+    var mio = ++turno;
+    tema = tema === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('af-theme', tema); } catch (e) {}
+    html.classList.add('cambiando'); // no other colour transition meanwhile
+    function fin() {
+      if (mio !== turno) return;
+      void html.offsetWidth; // settle the new colours before transitions come back
+      html.classList.remove('cambiando');
+    }
 
-  // Header scroll
-  var header = document.getElementById('siteHeader');
-  window.addEventListener('scroll', function() {
-    header.classList.toggle('scrolled', window.scrollY > 60);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      aplicarTema();
+      return fin();
+    }
+    if (document.startViewTransition) {
+      var b = toggle.getBoundingClientRect();
+      var x = b.left + b.width / 2;
+      var y = b.top + b.height / 2;
+      var radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      html.style.setProperty('--foco-x', x + 'px');
+      html.style.setProperty('--foco-y', y + 'px');
+      html.style.setProperty('--foco-fin', Math.ceil(radio + BORDE) + 'px');
+      var cambio = document.startViewTransition(function() {
+        aplicarTema();
+        // Wait for the other cover photo, but never long enough to be noticed
+        return Promise.race([
+          Promise.all(fotosPortada(tema).map(decodificar)),
+          new Promise(function(listo) { setTimeout(listo, 250); })
+        ]);
+      });
+      cambio.ready.catch(function() {}); // skipped by another click
+      cambio.finished.then(fin, fin);
+      return;
+    }
+
+    // Without View Transitions: 400 ms fade through the new background
+    if (velo) velo.remove();
+    var capa = velo = document.createElement('div');
+    capa.className = 'velo-tema velo-' + tema;
+    document.body.appendChild(capa);
+    capa.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-in', fill: 'forwards' }).onfinish = function() {
+      if (mio !== turno) return;
+      aplicarTema();
+      toggle.classList.add('girando');
+      capa.animate({ opacity: [1, 0] }, { duration: 200, easing: 'ease-out', fill: 'forwards' }).onfinish = function() {
+        capa.remove();
+        fin();
+      };
+    };
   });
+  // The other cover is fetched once the page has loaded, so the first change does not flicker
+  window.addEventListener('load', function() {
+    fotosPortada(tema === 'dark' ? 'light' : 'dark').forEach(decodificar);
+  });
+  toggle.addEventListener('animationend', function() { toggle.classList.remove('girando'); });
 
   // Burger menu
   var burger = document.getElementById('burger');
   var headerNav = document.getElementById('headerNav');
-  burger.addEventListener('click', function() {
-    headerNav.classList.toggle('open');
-  });
+  function setMenu(open) {
+    headerNav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  burger.addEventListener('click', function() { setMenu(!headerNav.classList.contains('open')); });
   headerNav.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() { headerNav.classList.remove('open'); });
+    a.addEventListener('click', function() { setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && headerNav.classList.contains('open')) { setMenu(false); burger.focus(); }
   });
 
   // Contact form: opens WhatsApp with the message already written
@@ -97,10 +157,6 @@
         t.tabIndex = on ? 0 : -1;
         var panel = document.getElementById(t.getAttribute('aria-controls'));
         panel.hidden = !on;
-        if (on && typeof gsap !== 'undefined') {
-          var els = panel.querySelectorAll('.reveal');
-          if (els.length) gsap.fromTo(els, { opacity: 0, y: 20 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.06, ease: 'power2.out', overwrite: true });
-        }
       });
     };
     list.addEventListener('click', function(e) {
@@ -119,49 +175,43 @@
     });
   });
 
-  // Videos: drop cards without a real YouTube ID; show the section only if any card is left.
-  // Runs before gsap-animations.js, so GSAP never targets removed elements.
-  var videos = document.getElementById('videos');
-  if (videos) {
-    videos.querySelectorAll('.reel-btn').forEach(function(btn) {
-      if (!btn.dataset.yt || btn.dataset.yt.indexOf('REEMPLAZAR_') === 0) btn.closest('.reel').remove();
-    });
-    if (videos.querySelector('.reel')) videos.hidden = false;
-    else videos.remove();
-  }
-
-  // Video facade: iframe created on click only
-  document.querySelectorAll('.reel-btn').forEach(function(btn) {
+  // Videos: nothing is loaded until the button is pressed.
+  // A real YouTube ID in data-yt wins over the sample clip in data-video.
+  var reelBtns = document.querySelectorAll('.reel-btn');
+  var samples = 0;
+  reelBtns.forEach(function(btn) {
+    var yt = btn.dataset.yt && btn.dataset.yt.indexOf('REEMPLAZAR_') !== 0 ? btn.dataset.yt : '';
+    if (yt) {
+      var img = btn.querySelector('img');
+      img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(yt) + '/hqdefault.jpg';
+      img.alt = '';
+      btn.querySelector('.reel-dur').remove(); // it is the length of the sample clip
+    } else {
+      samples++;
+    }
     btn.addEventListener('click', function() {
-      var id = btn.dataset.yt;
-      var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-      frame.title = btn.dataset.title || 'Vídeo';
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      frame.allowFullscreen = true;
-      frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-      btn.parentElement.style.position = 'relative';
-      btn.parentElement.style.aspectRatio = '16/10';
-      btn.replaceWith(frame);
+      var player;
+      if (yt) {
+        player = document.createElement('iframe');
+        player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&rel=0';
+        player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        player.allowFullscreen = true;
+        player.title = btn.dataset.title;
+      } else {
+        player = document.createElement('video');
+        player.muted = player.loop = player.controls = player.playsInline = true;
+        player.setAttribute('playsinline', '');
+        player.setAttribute('aria-label', btn.dataset.title);
+        player.poster = btn.querySelector('img').src;
+        player.src = btn.dataset.video;
+        player.addEventListener('play', function() {
+          document.querySelectorAll('.reel-marco video').forEach(function(v) { if (v !== player) v.pause(); });
+        });
+      }
+      btn.replaceWith(player);
+      player.focus();
+      if (!yt) player.play().catch(function() {}); // if blocked, the controls are there
     });
   });
-
-  // Counter animation for stats
-  var statNumbers = document.querySelectorAll('.stat-number[data-count]');
-  var statObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) {
-        var target = parseInt(e.target.dataset.count);
-        var current = 0;
-        var step = Math.ceil(target / 40);
-        var timer = setInterval(function() {
-          current += step;
-          if (current >= target) { current = target; clearInterval(timer); }
-          e.target.textContent = current;
-        }, 30);
-        statObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  statNumbers.forEach(function(el) { statObserver.observe(el); });
+  if (reelBtns.length && !samples) document.getElementById('videosNota').remove();
 })();

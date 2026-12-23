@@ -15,13 +15,21 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://heo-80.github.io/ainhoafitness/" />
   <title>Ainhoa Fitness | Entrenamiento & Nutrición</title>
+  <script>
+    // Antes de pintar: tema guardado (oscuro por defecto) y foco de portada, que se enciende una sola vez
+    (function(d) {
+      var t = null;
+      try { t = localStorage.getItem('af-theme'); } catch (e) {}
+      d.setAttribute('data-theme', t || 'dark');
+      d.classList.add('js', 'encendido');
+    })(document.documentElement);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="img/af-horse.png" />
+  <link rel="apple-touch-icon" href="img/af-horse.png" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
 
@@ -29,383 +37,308 @@
 
   <!-- HEADER -->
   <header id="siteHeader">
-    <a href="#" class="header-logo">
-      <div class="af-logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--af-pink)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="5" y1="7" x2="5" y2="17"/><line x1="8" y1="9" x2="8" y2="15"/><line x1="16" y1="9" x2="16" y2="15"/><line x1="19" y1="7" x2="19" y2="17"/></svg></div>
-      <span class="logo-ainhoa">Ainhoa</span>
-      <span class="logo-villalba">Villalba</span>
+    <a href="#" class="header-logo" aria-label="Ainhoa Villalba, inicio">
+      <span class="firma"><span class="firma-ainhoa">Ainhoa</span> Villalba</span>
     </a>
-    <nav class="header-nav" id="headerNav">
+    <button class="nav-burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="headerNav">
+      <span></span><span></span>
+    </button>
+    <nav class="header-nav" id="headerNav" aria-label="Principal">
       <a href="#sobre">Sobre mí</a>
       <a href="#servicios">Servicios</a>
       <a href="#metodo">Método</a>
       <a href="#tienda">Packs</a>
       <a href="#recomendados">Extras</a>
-      <a href="#contacto" class="nav-cta">Contactar</a>
+      <a href="#contacto" class="btn-principal">Contactar</a>
     </nav>
-    <div class="header-right">
-      <button class="nav-burger" id="burger" aria-label="Menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro">
+      <img class="toggle-caballo" src="img/af-horse.png" width="180" height="180" alt="" />
+      <svg class="toggle-pesa" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M5 7v10M8 9v6M16 9v6M19 7v10"/></svg>
+    </button>
   </header>
 
-  <!-- THEME TOGGLE -->
-  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-    <img src="img/af-horse.png" alt="" class="toggle-horse" />
-    <svg class="toggle-pesa" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--af-pink)" stroke-width="2.2" stroke-linecap="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="5" y1="7" x2="5" y2="17"/><line x1="8" y1="9" x2="8" y2="15"/><line x1="16" y1="9" x2="16" y2="15"/><line x1="19" y1="7" x2="19" y2="17"/></svg>
-  </button>
-
-  <!-- HERO -->
-  <section class="hero" id="main-content" data-dark>
-    <div class="hero-bg">
-      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80&fit=crop" alt="Interior de gimnasio con equipamiento de fitness" loading="eager" />
-    </div>
-    <div class="hero-scrim"></div>
+  <!-- PORTADA. Para cambiar la foto basta con sustituir img/foto-portada.webp (vertical, 3:4). Ver docs/FOTOS.md -->
+  <section class="hero" id="main-content">
     <div class="hero-inner">
       <div class="hero-text">
-        <p class="hero-eyebrow">Asesora personal de entrenamiento y nutrición deportiva</p>
-        <h1 class="hero-title">Tu mejor versión<br /><span class="hero-title-accent">empieza aquí</span></h1>
+        <h1 class="hero-title"><span>Tu mejor </span><span>versión </span><span>empieza aquí</span></h1>
+        <p class="hero-rol">Asesora personal de entrenamiento y nutrición deportiva</p>
         <p class="hero-sub">Planes de entrenamiento y nutrición adaptados a ti, sin dietas milagro ni rutinas imposibles. Solo método, constancia y resultados reales.</p>
         <div class="hero-actions">
-          <a href="#contacto" class="btn-pink">Quiero empezar</a>
-          <a href="#tienda" class="btn-border">Ver planes y precios</a>
+          <a href="#contacto" class="btn-principal">Quiero empezar</a>
+          <a href="#tienda" class="btn-secundario">Ver planes y precios</a>
         </div>
       </div>
-      <div class="hero-logo-wrap reveal">
-        <img src="img/af-logo-brillos-negro.jpg" alt="Ainhoa Villalba · Bikini Fitness Master" class="hero-logo-img" />
+      <div class="hero-foto">
+        <div class="hero-foto-marco">
+          <img class="foto-oscura" src="img/foto-portada.webp" width="1194" height="1600" alt="Ainhoa Villalba posando en bikini de competición" fetchpriority="high" />
+          <img class="foto-clara" src="img/foto-portada-clara.webp" width="625" height="1410" alt="Ainhoa Villalba posando en bikini de competición" loading="lazy" />
+        </div>
+        <div class="hero-haz" aria-hidden="true"></div>
+        <div class="hero-logo"><img class="foto-oscura" src="img/logo-brillos.webp" width="408" height="515" alt="Ainhoa Villalba · Bikini Fitness Master" /><img class="foto-clara" src="img/logo-brillos-claro.webp" width="408" height="515" alt="Ainhoa Villalba · Bikini Fitness Master" loading="lazy" /></div>
       </div>
-    </div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
     </div>
   </section>
 
-  <!-- STATS BAR -->
-  <div class="stats-bar">
-    <div class="stat-item reveal">
-      <div class="stat-number" data-count="10">10</div>
-      <div class="stat-label">Años de experiencia</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-number">100%</div>
-      <div class="stat-label">Planes personalizados</div>
-    </div>
-    <div class="stat-item reveal">
-      <div class="stat-number">Online</div>
-      <div class="stat-label">Desde cualquier lugar</div>
-    </div>
-  </div>
+  <!-- DATOS -->
+  <ul class="datos">
+    <li><strong>10</strong> Años de experiencia</li>
+    <li><strong>100%</strong> Planes personalizados</li>
+    <li><strong>Online</strong> Desde cualquier lugar</li>
+  </ul>
 
-  <!-- SOBRE MÍ -->
-  <section class="sec" id="sobre" data-glow="1">
+  <!-- SOBRE MÍ. Foto: img/foto-sobre-mi.webp (vertical, 4:5). Ver docs/FOTOS.md -->
+  <section class="sec sobre" id="sobre">
+    <div class="luz" aria-hidden="true"></div>
     <div class="inner sobre-grid">
-      <div class="sobre-img-wrap reveal">
-        <div class="af-glow-card" style="aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--af-line)">
-          <img src="img/ainhoa-escenario-azul.png" alt="Ainhoa en escenario" loading="lazy" />
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow" id="af-text-reveal-eyebrow">Sobre mí</p>
-        <h2 class="sec-title" id="af-text-reveal">Hola, soy <span class="sobre-title-cursive">Ainhoa</span></h2>
-        <p class="sobre-bold" id="af-text-reveal-p1">Soy una apasionada del Fitness como estilo de vida.</p>
-        <p class="sobre-body" id="af-text-reveal-p2">Puedo ayudarte a mejorar tu físico, tu rendimiento y calidad muscular. Mi objetivo es entender tus necesidades y darte las pautas necesarias para mejorar tu relación con la alimentación y el deporte de forma sostenible.</p>
-        <p class="sobre-divider" id="af-text-reveal-p3">La clave del éxito está en encontrar el plan que mejor se adapte a ti, el cual disfrutes para poderlo mantener en el tiempo e incorporarlo a tu día a día.</p>
+      <h2 class="sec-title sobre-title">Hola, soy <span class="nombre">Ainhoa</span></h2>
+      <div class="sobre-foto"><img src="img/foto-sobre-mi.webp" width="920" height="1150" alt="Ainhoa Villalba de perfil, sonriendo a cámara" loading="lazy" /></div>
+      <div class="sobre-texto">
+        <p class="sobre-lead">Soy una apasionada del Fitness como estilo de vida.</p>
+        <p>Puedo ayudarte a mejorar tu físico, tu rendimiento y calidad muscular. Mi objetivo es entender tus necesidades y darte las pautas necesarias para mejorar tu relación con la alimentación y el deporte de forma sostenible.</p>
+        <p>La clave del éxito está en encontrar el plan que mejor se adapte a ti, el cual disfrutes para poderlo mantener en el tiempo e incorporarlo a tu día a día.</p>
       </div>
     </div>
   </section>
 
-  <!-- COMPETICIÓN -->
-  <section class="sec sec-comp" id="competicion" data-glow="2">
-    <div class="inner">
-      <div class="center reveal">
-        <img src="img/af-horse.png" alt="" class="comp-horse" loading="lazy" />
-        <p class="eyebrow">Competición</p>
-        <h2 class="sec-title">Campeona <span class="comp-title-cursive">Bikini Fitness</span></h2>
-        <p class="sec-desc">Competir en campeonatos de culturismo es la satisfacción de dar tu 100%, de ver hasta dónde eres capaz de llegar, superar tus límites y demostrarte a ti misma que <strong style="font-weight:800;letter-spacing:0.04em;color:var(--af-pink)">TODO ESFUERZO TIENE SU RECOMPENSA.</strong></p>
-      </div>
-      <div class="comp-gallery">
-        <div class="af-glow-card reveal">
-          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=70&fit=crop" alt="Competidora bikini fitness en escenario" loading="lazy" />
-        </div>
-        <div class="af-glow-card reveal">
-          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70&fit=crop" alt="Entrenamiento de fitness" loading="lazy" />
-        </div>
-        <div class="af-glow-card reveal">
-          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=70&fit=crop" alt="Press de banca en gimnasio" loading="lazy" />
-        </div>
-        <div class="af-glow-card reveal">
-          <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=600&q=70&fit=crop" alt="Atleta de fitness posando" loading="lazy" />
-        </div>
-      </div>
+  <!-- COMPETICIÓN. Foto: img/foto-competicion.webp (vertical, 2:3). Ver docs/FOTOS.md -->
+  <section class="comp escena" id="competicion">
+    <div class="luz" aria-hidden="true"></div>
+    <div class="comp-foto"><img src="img/foto-competicion.webp" width="1046" height="1570" alt="Ainhoa Villalba posando sobre el escenario en un campeonato de Bikini Fitness" loading="lazy" /></div>
+    <div class="comp-inner">
+      <img class="comp-caballo" src="img/af-horse.png" width="180" height="180" alt="" loading="lazy" />
+      <h2 class="comp-title">Campeona <span>Bikini Fitness</span></h2>
+      <p class="comp-texto">Competir en campeonatos de culturismo es la satisfacción de dar tu 100%, de ver hasta dónde eres capaz de llegar y de superar tus límites.</p>
     </div>
   </section>
 
   <!-- SERVICIOS -->
-  <section class="sec" id="servicios" data-glow="3">
+  <section class="sec" id="servicios">
+    <div class="luz" aria-hidden="true"></div>
     <div class="inner">
-      <div class="center reveal">
-        <p class="eyebrow">Lo que ofrezco</p>
-        <h2 class="sec-title">Servicios</h2>
-        <p class="sec-desc">Cada persona es diferente. Por eso trabajo con un enfoque 100% individualizado, escuchando tus objetivos, tu historia y tu estilo de vida.</p>
-      </div>
-      <div class="servicios-grid">
-        <div class="servicio-card af-glow-card reveal">
-          <div class="servicio-num">01</div>
-          <div class="servicio-icon">╫</div>
-          <h3 class="servicio-title">Plan de Entrenamiento</h3>
-          <p class="servicio-desc">Rutinas adaptadas a tu nivel, objetivos y disponibilidad. Seguimiento quincenal con ajustes continuos para que nunca te estanques.</p>
+      <h2 class="sec-title">Servicios</h2>
+      <p class="sec-desc">Cada persona es diferente. Por eso trabajo con un enfoque 100% individualizado, escuchando tus objetivos, tu historia y tu estilo de vida.</p>
+      <div class="filas">
+        <div class="fila">
+          <h3>Plan de Entrenamiento</h3>
+          <p>Rutinas adaptadas a tu nivel, objetivos y disponibilidad. Seguimiento quincenal con ajustes continuos para que nunca te estanques.</p>
         </div>
-        <div class="servicio-card af-glow-card reveal">
-          <div class="servicio-num">02</div>
-          <div class="servicio-icon">⊕</div>
-          <h3 class="servicio-title">Plan de Nutrición</h3>
-          <p class="servicio-desc">Dietas personalizadas sin restricciones rotundas. Aprenderemos a comer bien sin renunciar a lo que te gusta, de forma progresiva y real.</p>
+        <div class="fila">
+          <h3>Plan de Nutrición</h3>
+          <p>Dietas personalizadas sin restricciones rotundas. Aprenderemos a comer bien sin renunciar a lo que te gusta, de forma progresiva y real.</p>
         </div>
-        <div class="servicio-card af-glow-card reveal">
-          <div class="servicio-num">03</div>
-          <div class="servicio-icon">⊛</div>
-          <h3 class="servicio-title">Pack Integral Online</h3>
-          <p class="servicio-desc">Entrenamiento + nutrición + seguimiento diario por WhatsApp. La opción más completa para quienes quieren resultados reales y duraderos.</p>
+        <div class="fila">
+          <h3>Pack Integral Online</h3>
+          <p>Entrenamiento + nutrición + seguimiento diario por WhatsApp. La opción más completa para quienes quieren resultados reales y duraderos.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FILOSOFÍA -->
-  <section class="sec sec-filo" id="filosofia" data-glow="4">
-    <div style="max-width:880px;margin:0 auto;text-align:center;position:relative">
-      <p class="eyebrow reveal">Mi filosofía</p>
-      <blockquote class="filo-quote reveal">"Todo esfuerzo tiene su <span style="color:var(--af-pink)">recompensa</span>"</blockquote>
-      <p class="filo-sub reveal">Sé fiel y constante y los resultados llegarán solos.</p>
-      <div class="filo-divider reveal">
-        <span class="filo-dot-line"></span>
-        <span class="filo-heart">♥</span>
-        <span class="filo-name">Ainhoa</span>
-        <span class="filo-heart">♥</span>
-        <span class="filo-dot-line"></span>
-      </div>
-    </div>
+  <section class="filo escena" id="filosofia">
+    <div class="luz" aria-hidden="true"></div>
+    <blockquote class="filo-frase">«Todo esfuerzo tiene su recompensa»</blockquote>
+    <p class="filo-sub">Sé fiel y constante y los resultados llegarán solos.</p>
+    <p class="filo-firma">Ainhoa</p>
   </section>
 
   <!-- MÉTODO -->
-  <section class="sec" id="metodo" data-glow="5">
-    <div class="inner-narrow">
-      <div class="center reveal">
-        <p class="eyebrow">Cómo trabajamos</p>
-        <h2 class="sec-title">El método <span class="metodo-title-cursive">Ainhoa</span></h2>
+  <section class="sec" id="metodo">
+    <div class="luz" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="metodo-cab">
+        <h2 class="sec-title">El método <span class="nombre">Ainhoa</span></h2>
         <p class="sec-desc">Un proceso adaptado a ti pensado para que encuentres la motivación y la disciplina necesaria para cumplir tus objetivos.</p>
       </div>
-      <div class="metodo-grid">
-        <div class="metodo-step af-glow-card reveal">
-          <div class="step-num">1</div>
-          <h4 class="step-title">Primera consulta</h4>
-          <p class="step-desc">Hacemos una pequeña entrevista donde hablamos sobre tus necesidades y qué quieres conseguir. Incluida en los packs de servicios.</p>
-        </div>
-        <div class="metodo-step af-glow-card reveal">
-          <div class="step-num">2</div>
-          <h4 class="step-title">Plan personalizado</h4>
-          <p class="step-desc">Diseño tu plan personalizado 100% y adaptado a ti.</p>
-        </div>
-        <div class="metodo-step af-glow-card reveal">
-          <div class="step-num">3</div>
-          <h4 class="step-title">Te acompaño</h4>
-          <p class="step-desc">Te acompaño desde el comienzo resolviendo posibles dudas.</p>
-        </div>
-        <div class="metodo-step af-glow-card reveal">
-          <div class="step-num">4</div>
-          <h4 class="step-title">Seguimiento continuo</h4>
-          <p class="step-desc">Revisiones quincenales y ajustes del plan para que siempre avances.</p>
-        </div>
-      </div>
+      <ol class="pasos">
+        <li>
+          <span class="paso-linea" aria-hidden="true"></span><span class="paso-punto" aria-hidden="true"></span>
+          <h3>Primera consulta</h3>
+          <p>Hacemos una pequeña entrevista donde hablamos sobre tus necesidades y qué quieres conseguir. Incluida en los packs de servicios.</p>
+        </li>
+        <li>
+          <span class="paso-linea" aria-hidden="true"></span><span class="paso-punto" aria-hidden="true"></span>
+          <h3>Plan personalizado</h3>
+          <p>Diseño tu plan personalizado 100% y adaptado a ti.</p>
+        </li>
+        <li>
+          <span class="paso-linea" aria-hidden="true"></span><span class="paso-punto" aria-hidden="true"></span>
+          <h3>Te acompaño</h3>
+          <p>Te acompaño desde el comienzo resolviendo posibles dudas.</p>
+        </li>
+        <li>
+          <span class="paso-linea" aria-hidden="true"></span><span class="paso-punto" aria-hidden="true"></span>
+          <h3>Seguimiento continuo</h3>
+          <p>Revisiones quincenales y ajustes del plan para que siempre avances.</p>
+        </li>
+      </ol>
     </div>
+  </section>
 
-    <!-- VIDEOS (dentro de método). Oculta hasta que algún data-yt tenga un ID real: main.js la muestra. -->
-    <div class="sec-videos" id="videos" hidden>
-      <div class="inner-narrow">
-        <div class="vid-header">
-          <div class="vid-header-text reveal">
-            <p class="eyebrow">En vídeo</p>
-            <h3 class="vid-title">Mira cómo se entrena</h3>
+  <!-- VÍDEOS. Clips de muestra; con un ID real de YouTube en data-yt se usa ese. Ver docs/VIDEOS.md -->
+  <section class="sec videos" id="videos">
+    <div class="luz" aria-hidden="true"></div>
+    <div class="inner">
+      <h2 class="sec-title">Ejercicios básicos</h2>
+      <p class="videos-nota" id="videosNota">Vídeos de muestra. Pronto, los de Ainhoa.</p>
+      <div class="reels">
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_5" data-video="video/press-hombro-maquina.mp4" data-title="Press de hombro en máquina" aria-label="Reproducir vídeo: Press de hombro en máquina">
+              <img src="video/press-hombro-maquina.webp" width="960" height="600" alt="Mujer haciendo press de hombro sentada en una máquina" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:09</span>
+            </button>
           </div>
-        </div>
-
-        <div>
-          <div class="reels">
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_5" data-title="Press militar" aria-label="Reproducir vídeo: Press militar">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=600&q=70&fit=crop" alt="Press militar" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">0:47</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Hombro</div>
-                  <div class="reel-name">Press militar</div>
-                  <div class="reel-note">Errores típicos de trayectoria y respiración.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_6" data-title="Calentamiento 5 min" aria-label="Reproducir vídeo: Calentamiento 5 min">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=70&fit=crop" alt="Calentamiento 5 min" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">4:58</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Movilidad</div>
-                  <div class="reel-name">Calentamiento 5 min</div>
-                  <div class="reel-note">La rutina con la que empiezo cada sesión.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_11" data-title="Press de banca" aria-label="Reproducir vídeo: Press de banca">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=70&fit=crop" alt="Press de banca" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">0:50</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Pecho</div>
-                  <div class="reel-name">Press de banca</div>
-                  <div class="reel-note">Agarre, arco y trayectoria de la barra.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_12" data-title="Curl de bíceps" aria-label="Reproducir vídeo: Curl de bíceps">
-                <div class="reel-thumb">
-                  <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=70&fit=crop" alt="Curl de bíceps" loading="lazy" />
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">0:35</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Bíceps</div>
-                  <div class="reel-name">Curl de bíceps</div>
-                  <div class="reel-note">Control del movimiento y contracción máxima.</div>
-                </div>
-              </button>
-            </article>
+          <h3>Press de hombro en máquina</h3>
+          <p>Hombro. Espalda pegada al respaldo y subida controlada.</p>
+        </article>
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_6" data-video="video/salto-comba.mp4" data-title="Salto a la comba" aria-label="Reproducir vídeo: Salto a la comba">
+              <img src="video/salto-comba.webp" width="960" height="600" alt="Mujer saltando a la comba en un gimnasio" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:10</span>
+            </button>
           </div>
-        </div>
-
+          <h3>Salto a la comba</h3>
+          <p>Calentamiento. Saltos bajos y muñecas sueltas para entrar en calor.</p>
+        </article>
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_11" data-video="video/jalon-al-pecho.mp4" data-title="Jalón al pecho" aria-label="Reproducir vídeo: Jalón al pecho">
+              <img src="video/jalon-al-pecho.webp" width="960" height="600" alt="Mujer de espaldas haciendo jalón al pecho en polea" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:11</span>
+            </button>
+          </div>
+          <h3>Jalón al pecho</h3>
+          <p>Espalda. Lleva los codos hacia abajo y vuelve despacio.</p>
+        </article>
+        <article class="reel">
+          <div class="reel-marco">
+            <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_12" data-video="video/curl-biceps.mp4" data-title="Curl de bíceps" aria-label="Reproducir vídeo: Curl de bíceps">
+              <img src="video/curl-biceps.webp" width="960" height="600" alt="Mujer haciendo curl de bíceps alterno con mancuernas" loading="lazy" />
+              <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span class="reel-dur">0:13</span>
+            </button>
+          </div>
+          <h3>Curl de bíceps</h3>
+          <p>Bíceps. Control del movimiento y contracción máxima.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- TIENDA -->
-  <section class="sec" id="tienda" data-glow="6">
+  <section class="sec" id="tienda">
+    <div class="luz" aria-hidden="true"></div>
     <div class="inner">
-      <div class="center reveal">
-        <p class="eyebrow">Tienda</p>
+      <div class="tienda-cab">
         <h2 class="sec-title">Elige tu punto de partida</h2>
         <p class="sec-desc">Packs de entrenamiento y nutrición, online o presencial. Escríbeme por WhatsApp o desde el formulario y lo cerramos juntas.</p>
       </div>
 
-      <div class="tabs-center reveal">
-        <div class="tabs" role="tablist" aria-label="Categorías de la tienda">
-          <button class="tab" type="button" role="tab" id="tab-planes" aria-controls="panel-planes" aria-selected="true">Packs</button>
-          <button class="tab" type="button" role="tab" id="tab-guias" aria-controls="panel-guias" aria-selected="false" tabindex="-1">Guías digitales</button>
-          <button class="tab" type="button" role="tab" id="tab-material" aria-controls="panel-material" aria-selected="false" tabindex="-1">Material</button>
-        </div>
+      <div class="tabs" role="tablist" aria-label="Categorías de la tienda">
+        <button class="tab" type="button" role="tab" id="tab-planes" aria-controls="panel-planes" aria-selected="true">Packs</button>
+        <button class="tab" type="button" role="tab" id="tab-guias" aria-controls="panel-guias" aria-selected="false" tabindex="-1">Guías digitales</button>
+        <button class="tab" type="button" role="tab" id="tab-material" aria-controls="panel-material" aria-selected="false" tabindex="-1">Material</button>
       </div>
 
       <div class="tab-panel" id="panel-planes" role="tabpanel" aria-labelledby="tab-planes">
         <!-- Online -->
-        <div class="shop-section-label"><span>Online</span><span class="dotline"></span></div>
-        <div class="plans-grid">
-          <div class="plan-card reveal">
-            <div class="plan-tag">Entrenamiento personalizado</div>
-            <h3 class="plan-name">Tabla de entrenamiento</h3>
-            <div class="plan-price-row">
+        <h3 class="planes-grupo">Online</h3>
+        <div class="planes">
+          <div class="plan-card">
+            <h4 class="plan-name">Tabla de entrenamiento</h4>
+            <p class="plan-tag">Entrenamiento personalizado</p>
+            <p class="plan-precio">
               <span class="plan-amount">150 €</span>
               <span class="plan-period">/ trimestre</span>
-            </div>
+            </p>
             <ul class="plan-features">
               <li>Rutina personalizada y revisión quincenal</li>
               <li>Ajustes según tu progreso</li>
               <li>Resolución de dudas por WhatsApp</li>
             </ul>
             <div class="plan-actions">
-              <a class="btn-wa-pink" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Plan%20de%20Entrenamiento" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-              <a class="btn-form" href="#contacto">Usar el formulario</a>
+              <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Plan%20de%20Entrenamiento" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+              <a class="enlace" href="#contacto">Usar el formulario</a>
             </div>
           </div>
-          <div class="plan-card reveal">
-            <div class="plan-tag">Nutrición personalizada</div>
-            <h3 class="plan-name">Plan nutricional</h3>
-            <div class="plan-price-row">
+          <div class="plan-card">
+            <h4 class="plan-name">Plan nutricional</h4>
+            <p class="plan-tag">Nutrición personalizada</p>
+            <p class="plan-precio">
               <span class="plan-amount">150 €</span>
               <span class="plan-period">/ trimestre</span>
-            </div>
+            </p>
             <ul class="plan-features">
               <li>Plan de alimentación en base a tus gustos y necesidades</li>
               <li>Revisión quincenal</li>
               <li>Ajuste mensual</li>
             </ul>
             <div class="plan-actions">
-              <a class="btn-wa-pink" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Plan%20de%20Nutrici%C3%B3n" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-              <a class="btn-form" href="#contacto">Usar el formulario</a>
+              <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Plan%20de%20Nutrici%C3%B3n" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+              <a class="enlace" href="#contacto">Usar el formulario</a>
             </div>
           </div>
-          <div class="plan-card plan-highlight reveal">
+          <div class="plan-card plan-highlight">
             <span class="plan-badge">Más completo</span>
-            <div class="plan-tag">Entrenamiento + nutrición</div>
-            <h3 class="plan-name">Pack integral online</h3>
-            <div class="plan-price-row">
+            <h4 class="plan-name">Pack integral online</h4>
+            <p class="plan-tag">Entrenamiento + nutrición</p>
+            <p class="plan-precio">
               <span class="plan-amount">195 €</span>
               <span class="plan-period">/ trimestre</span>
-            </div>
+            </p>
             <ul class="plan-features">
               <li>Tabla de entrenamiento y plan nutricional personalizado</li>
               <li>Revisiones quincenales</li>
               <li>Ajustes según progreso y evolución</li>
             </ul>
             <div class="plan-actions">
-              <a class="btn-wa-pink" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Pack%20Integral%20Online" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-              <a class="btn-form" href="#contacto">Usar el formulario</a>
+              <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Pack%20Integral%20Online" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+              <a class="enlace" href="#contacto">Usar el formulario</a>
             </div>
           </div>
         </div>
 
         <!-- Presencial -->
-        <div class="shop-section-label" style="margin-top:48px"><span>Presencial · Zaragoza capital</span><span class="dotline"></span></div>
-        <div class="plans-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
-          <div class="plan-card reveal">
-            <div class="plan-tag">Sesión suelta</div>
-            <h3 class="plan-name">Sesión de entrenamiento presencial</h3>
-            <div class="plan-price-row">
+        <h3 class="planes-grupo">Presencial · Zaragoza capital</h3>
+        <div class="planes">
+          <div class="plan-card">
+            <h4 class="plan-name">Sesión de entrenamiento presencial</h4>
+            <p class="plan-tag">Sesión suelta</p>
+            <p class="plan-precio">
               <span class="plan-amount">25 €</span>
               <span class="plan-period">/ sesión</span>
-            </div>
+            </p>
             <ul class="plan-features">
               <li>Sesión individual en Zaragoza capital</li>
               <li>Corrección técnica en tiempo real</li>
               <li>Adaptada a tu nivel</li>
             </ul>
             <div class="plan-actions">
-              <a class="btn-wa-pink" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesan%20las%20Sesiones%20presenciales" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-              <a class="btn-form" href="#contacto">Usar el formulario</a>
+              <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesan%20las%20Sesiones%20presenciales" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+              <a class="enlace" href="#contacto">Usar el formulario</a>
             </div>
           </div>
-          <div class="plan-card plan-highlight reveal">
+          <div class="plan-card plan-highlight">
             <span class="plan-badge">Recomendado</span>
-            <div class="plan-tag">Bono</div>
-            <h3 class="plan-name">Bono de 10 sesiones de entrenamiento</h3>
-            <div class="plan-price-row">
+            <h4 class="plan-name">Bono de 10 sesiones de entrenamiento</h4>
+            <p class="plan-tag">Bono</p>
+            <p class="plan-precio">
               <span class="plan-amount">225 €</span>
-              <span class="plan-period"></span>
-            </div>
+            </p>
             <ul class="plan-features">
               <li>10 sesiones presenciales en Zaragoza</li>
               <li>Ahorro respecto a sesión suelta</li>
               <li>Sin caducidad</li>
             </ul>
             <div class="plan-actions">
-              <a class="btn-wa-pink" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Bono%2010%20sesiones" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-              <a class="btn-form" href="#contacto">Usar el formulario</a>
+              <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20el%20Bono%2010%20sesiones" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+              <a class="enlace" href="#contacto">Usar el formulario</a>
             </div>
           </div>
         </div>
@@ -413,171 +346,140 @@
 
       <!-- Guías digitales -->
       <div class="tab-panel" id="panel-guias" role="tabpanel" aria-labelledby="tab-guias" hidden>
-        <div class="shop-grid">
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Portada de la guía</div>
-            <div class="shop-card-body">
-              <div class="shop-card-format">PDF · 48 páginas</div>
-              <h3 class="shop-card-title">Guía Empieza en el gym</h3>
-              <p class="shop-card-desc">Todo lo que necesitas saber para dar tus primeros pasos en el gimnasio con confianza.</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">19 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20la%20gu%C3%ADa%20Empieza%20en%20el%20gym" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+        <ul class="articulos">
+          <li>
+            <div class="articulo-texto">
+              <h3>Guía Empieza en el gym</h3>
+              <p>Todo lo que necesitas saber para dar tus primeros pasos en el gimnasio con confianza.</p>
+              <p class="articulo-formato">PDF · 48 páginas</p>
             </div>
-          </div>
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Portada de la guía</div>
-            <div class="shop-card-body">
-              <div class="shop-card-format">PDF · 30 recetas</div>
-              <h3 class="shop-card-title">30 recetas altas en proteína</h3>
-              <p class="shop-card-desc">Recetas sencillas, ricas y con los macros calculados para facilitar tu día a día.</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">15 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20la%20gu%C3%ADa%2030%20recetas%20altas%20en%20prote%C3%ADna" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+            <span class="articulo-precio">19 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20la%20gu%C3%ADa%20Empieza%20en%20el%20gym" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: Guía Empieza en el gym">WhatsApp</a>
+          </li>
+          <li>
+            <div class="articulo-texto">
+              <h3>30 recetas altas en proteína</h3>
+              <p>Recetas sencillas, ricas y con los macros calculados para facilitar tu día a día.</p>
+              <p class="articulo-formato">PDF · 30 recetas</p>
             </div>
-          </div>
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Portada de la guía</div>
-            <div class="shop-card-body">
-              <div class="shop-card-format">Excel + Notion</div>
-              <h3 class="shop-card-title">Plantillas de seguimiento</h3>
-              <p class="shop-card-desc">Registra tus entrenos y tu alimentación para ver tu progreso real.</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">12 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesan%20las%20Plantillas%20de%20seguimiento" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+            <span class="articulo-precio">15 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20la%20gu%C3%ADa%2030%20recetas%20altas%20en%20prote%C3%ADna" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: 30 recetas altas en proteína">WhatsApp</a>
+          </li>
+          <li>
+            <div class="articulo-texto">
+              <h3>Plantillas de seguimiento</h3>
+              <p>Registra tus entrenos y tu alimentación para ver tu progreso real.</p>
+              <p class="articulo-formato">Excel + Notion</p>
             </div>
-          </div>
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Portada de la guía</div>
-            <div class="shop-card-body">
-              <div class="shop-card-format">PDF + vídeos</div>
-              <h3 class="shop-card-title">Rutina en casa 8 semanas</h3>
-              <p class="shop-card-desc">Entrena sin equipo con un plan progresivo de 8 semanas con vídeos de técnica.</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">24 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20la%20gu%C3%ADa%20Rutina%20en%20casa%208%20semanas" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+            <span class="articulo-precio">12 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesan%20las%20Plantillas%20de%20seguimiento" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: Plantillas de seguimiento">WhatsApp</a>
+          </li>
+          <li>
+            <div class="articulo-texto">
+              <h3>Rutina en casa 8 semanas</h3>
+              <p>Entrena sin equipo con un plan progresivo de 8 semanas con vídeos de técnica.</p>
+              <p class="articulo-formato">PDF + vídeos</p>
             </div>
-          </div>
-        </div>
+            <span class="articulo-precio">24 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20me%20interesa%20la%20gu%C3%ADa%20Rutina%20en%20casa%208%20semanas" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: Rutina en casa 8 semanas">WhatsApp</a>
+          </li>
+        </ul>
       </div>
 
       <!-- Material -->
       <div class="tab-panel" id="panel-material" role="tabpanel" aria-labelledby="tab-material" hidden>
-        <div class="shop-grid">
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Foto del producto</div>
-            <div class="shop-card-body">
-              <h3 class="shop-card-title">Bandas de resistencia</h3>
-              <p class="shop-card-desc">Material de entrenamiento</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">22 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20las%20Bandas%20de%20resistencia" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+        <ul class="articulos">
+          <li>
+            <div class="articulo-texto">
+              <h3>Bandas de resistencia</h3>
+              <p>Material de entrenamiento</p>
             </div>
-          </div>
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Foto del producto</div>
-            <div class="shop-card-body">
-              <h3 class="shop-card-title">Camiseta Ainhoa</h3>
-              <p class="shop-card-desc">Material de entrenamiento</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">26 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20la%20Camiseta%20Ainhoa" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+            <span class="articulo-precio">22 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20las%20Bandas%20de%20resistencia" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: Bandas de resistencia">WhatsApp</a>
+          </li>
+          <li>
+            <div class="articulo-texto">
+              <h3>Camiseta Ainhoa</h3>
+              <p>Material de entrenamiento</p>
             </div>
-          </div>
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Foto del producto</div>
-            <div class="shop-card-body">
-              <h3 class="shop-card-title">Botella 750 ml</h3>
-              <p class="shop-card-desc">Material de entrenamiento</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">18 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20la%20Botella%20750%20ml" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+            <span class="articulo-precio">26 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20la%20Camiseta%20Ainhoa" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: Camiseta Ainhoa">WhatsApp</a>
+          </li>
+          <li>
+            <div class="articulo-texto">
+              <h3>Botella 750 ml</h3>
+              <p>Material de entrenamiento</p>
             </div>
-          </div>
-          <div class="shop-card reveal">
-            <div class="shop-card-img">Foto del producto</div>
-            <div class="shop-card-body">
-              <h3 class="shop-card-title">Proteína whey 1 kg</h3>
-              <p class="shop-card-desc">Suplementación</p>
-              <div class="shop-card-footer">
-                <span class="shop-card-price">34 €</span>
-                <a class="btn-wa-small" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20la%20Prote%C3%ADna%20whey%201%20kg" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
+            <span class="articulo-precio">18 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20la%20Botella%20750%20ml" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: Botella 750 ml">WhatsApp</a>
+          </li>
+          <li>
+            <div class="articulo-texto">
+              <h3>Proteína whey 1 kg</h3>
+              <p>Suplementación</p>
             </div>
-          </div>
-        </div>
+            <span class="articulo-precio">34 €</span>
+            <a class="btn-principal" href="https://wa.me/34626582377?text=Hola%20Ainhoa%2C%20vengo%20de%20la%20web%20y%20quiero%20pedir%20la%20Prote%C3%ADna%20whey%201%20kg" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp: Proteína whey 1 kg">WhatsApp</a>
+          </li>
+        </ul>
       </div>
 
-      <p class="tienda-note reveal">Todos los pedidos se gestionan por WhatsApp o formulario. Sin pagos online.</p>
+      <p class="tienda-note">Todos los pedidos se gestionan por WhatsApp o formulario. Sin pagos online.</p>
     </div>
   </section>
 
   <!-- EXTRAS: RECOMENDADOS + CALCULADORA IMC -->
-  <section class="sec" id="recomendados" data-glow="7">
-    <div class="inner" style="max-width:960px">
-      <div class="center reveal">
-        <p class="eyebrow">Extras</p>
+  <section class="sec extras" id="recomendados">
+    <div class="luz" aria-hidden="true"></div>
+    <div class="inner">
+      <div class="extras-cab">
         <h2 class="sec-title">Herramientas y recomendados</h2>
-      </div>
-      <div class="extras-tabs" role="tablist" aria-label="Extras">
-        <button class="extras-tab" type="button" role="tab" id="tab-rec" aria-controls="panel-rec" aria-selected="true">Mis imprescindibles</button>
-        <button class="extras-tab" type="button" role="tab" id="tab-imc" aria-controls="panel-imc" aria-selected="false" tabindex="-1">Calculadora IMC</button>
+        <div class="tabs" role="tablist" aria-label="Extras">
+          <button class="tab" type="button" role="tab" id="tab-rec" aria-controls="panel-rec" aria-selected="true">Mis imprescindibles</button>
+          <button class="tab" type="button" role="tab" id="tab-imc" aria-controls="panel-imc" aria-selected="false" tabindex="-1">Calculadora IMC</button>
+        </div>
       </div>
 
       <div class="tab-panel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
-        <div class="recs-grid">
-          <div class="rec-card af-glow-card reveal">
-            <div class="rec-card-img"><img src="img/rec-proteina.png" alt="Proteína Whey" loading="lazy" /></div>
-            <div class="rec-card-body">
-              <h3 class="rec-card-title">Proteína Whey</h3>
-              <p class="rec-card-desc">Mi suplemento base</p>
-            </div>
-          </div>
-          <div class="rec-card af-glow-card reveal">
-            <div class="rec-card-img"><img src="img/rec-bandas.png" alt="Bandas elásticas" loading="lazy" /></div>
-            <div class="rec-card-body">
-              <h3 class="rec-card-title">Bandas elásticas</h3>
-              <p class="rec-card-desc">Para casa o gym</p>
-            </div>
-          </div>
-          <div class="rec-card af-glow-card reveal">
-            <div class="rec-card-img"><img src="img/rec-botella.png" alt="Botella 1L" loading="lazy" /></div>
-            <div class="rec-card-body">
-              <h3 class="rec-card-title">Botella 1L</h3>
-              <p class="rec-card-desc">Hidratación siempre</p>
-            </div>
-          </div>
-        </div>
-        <p style="font-size:12px;color:var(--af-mut3);margin-top:16px;text-align:center;font-style:italic">Enlaces a productos próximamente</p>
+        <ul class="recs">
+          <li>
+            <div class="recs-foto"><img src="img/rec-proteina.webp" width="800" height="600" alt="" loading="lazy" /></div>
+            <h3>Proteína Whey</h3>
+            <p>Mi suplemento base</p>
+          </li>
+          <li>
+            <div class="recs-foto"><img src="img/rec-bandas.webp" width="800" height="600" alt="" loading="lazy" /></div>
+            <h3>Bandas elásticas</h3>
+            <p>Para casa o gym</p>
+          </li>
+          <li>
+            <div class="recs-foto"><img src="img/rec-botella.webp" width="800" height="600" alt="" loading="lazy" /></div>
+            <h3>Botella 1L</h3>
+            <p>Hidratación siempre</p>
+          </li>
+        </ul>
+        <p class="recs-nota">Enlaces a productos próximamente</p>
       </div>
 
       <div class="tab-panel" id="panel-imc" role="tabpanel" aria-labelledby="tab-imc" hidden>
-        <div class="imc-grid">
-          <div class="reveal">
-            <p class="eyebrow">Herramienta</p>
-            <h2 class="sec-title">Calculadora <span style="color:var(--af-pink)">IMC</span></h2>
+        <div class="imc">
+          <div>
+            <h3 class="imc-title">Calculadora IMC</h3>
             <p class="sec-desc">Introduce tu peso y altura para conocer tu índice de masa corporal. Es orientativo: no tiene en cuenta tu masa muscular.</p>
           </div>
-          <div class="imc-calc reveal">
-            <div class="imc-inputs">
-              <label class="imc-label">Peso (kg)
-                <input class="imc-input" type="number" id="imcPeso" min="25" max="300" step="0.1" inputmode="decimal" placeholder="60" />
+          <div>
+            <div class="form-row">
+              <label class="form-label">Peso (kg)
+                <input class="form-input" type="number" id="imcPeso" min="25" max="300" step="0.1" inputmode="decimal" placeholder="60" />
               </label>
-              <label class="imc-label">Altura (cm)
-                <input class="imc-input" type="number" id="imcAltura" min="100" max="230" step="1" inputmode="numeric" placeholder="165" />
+              <label class="form-label">Altura (cm)
+                <input class="form-input" type="number" id="imcAltura" min="100" max="230" step="1" inputmode="numeric" placeholder="165" />
               </label>
             </div>
-            <div class="imc-result" aria-live="polite">
+            <p class="imc-result" aria-live="polite">
               <span class="imc-val" id="imcVal">—</span>
               <span class="imc-cat" id="imcCat">Introduce tus datos</span>
-            </div>
+            </p>
             <p class="imc-warn">Orientativo. El IMC no distingue músculo de grasa y no sustituye una valoración profesional.</p>
           </div>
         </div>
@@ -586,79 +488,56 @@
   </section>
 
   <!-- CONTACTO -->
-  <section class="sec" id="contacto" data-glow="8">
-    <div class="contacto-grid">
-      <div class="reveal">
-        <p class="eyebrow">Hablemos</p>
+  <section class="sec contacto" id="contacto">
+    <div class="luz" aria-hidden="true"></div>
+    <div class="inner contacto-grid">
+      <div>
         <h2 class="sec-title">¿Lista para empezar?</h2>
         <p class="sec-desc">Cuéntame tu objetivo y te ayudo a ver qué servicio encaja mejor contigo. La primera consulta está incluida en los packs de servicios.</p>
-        <div class="contacto-info-items">
-          <a href="mailto:info@ainhoavillalba.com" class="contacto-info-item af-glow-card">
-            <span class="contacto-icon">@</span>
-            <div>
-              <div class="contacto-item-label">Email oficial</div>
-              <div class="contacto-item-value">info@ainhoavillalba.com</div>
-            </div>
-          </a>
-          <a href="https://wa.me/34626582377" target="_blank" rel="noopener" class="contacto-info-item af-glow-card">
-            <span class="contacto-icon">✆</span>
-            <div>
-              <div class="contacto-item-label">WhatsApp directo</div>
-              <div class="contacto-item-value">+34 626 58 23 77</div>
-            </div>
-          </a>
-          <a href="https://instagram.com/ainhoavillalba_bikini" target="_blank" rel="noopener" class="contacto-info-item af-glow-card">
-            <span class="contacto-icon">◎</span>
-            <div>
-              <div class="contacto-item-label">Instagram</div>
-              <div class="contacto-item-value">@ainhoavillalba_bikini</div>
-            </div>
-          </a>
+        <dl class="contacto-datos">
+          <div><dt>Email oficial</dt><dd><a class="enlace" href="mailto:info@ainhoavillalba.com">info@ainhoavillalba.com</a></dd></div>
+          <div><dt>WhatsApp directo</dt><dd><a class="enlace" href="https://wa.me/34626582377" target="_blank" rel="noopener">+34 626 58 23 77</a></dd></div>
+          <div><dt>Instagram</dt><dd><a class="enlace" href="https://instagram.com/ainhoavillalba_bikini" target="_blank" rel="noopener">@ainhoavillalba_bikini</a></dd></div>
+        </dl>
+      </div>
+      <form class="contacto-form" id="contactForm">
+        <h3>Formulario de solicitud</h3>
+        <div class="form-row">
+          <label class="form-label">Nombre
+            <input class="form-input" type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required />
+          </label>
+          <label class="form-label">Email
+            <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="tu@email.com" required />
+          </label>
         </div>
-      </div>
-
-      <div class="contacto-form-wrap reveal">
-        <form class="contacto-form" id="contactForm">
-          <h3 style="margin:0 0 4px;font-size:18px;font-weight:700">Formulario de solicitud</h3>
-          <div class="form-row">
-            <label class="form-label">Nombre
-              <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
-            </label>
-            <label class="form-label">Email
-              <input class="form-input" type="email" id="email" name="email" placeholder="tu@email.com" required />
-            </label>
-          </div>
-          <label class="form-label">¿Qué te interesa?
-            <select class="form-input" id="servicio" name="servicio">
-              <option value="">Selecciona un servicio</option>
-              <option value="entrenamiento">Tabla de entrenamiento</option>
-              <option value="nutricion">Plan nutricional</option>
-              <option value="pack">Pack integral online</option>
-              <option value="presencial">Sesiones presenciales</option>
-              <option value="bono">Bono 10 sesiones</option>
-              <option value="guias">Guías digitales</option>
-              <option value="material">Material</option>
-              <option value="consulta">Solo quiero consultar</option>
-            </select>
-          </label>
-          <label class="form-label">Cuéntame tu objetivo
-            <textarea class="form-input" id="mensaje" name="mensaje" placeholder="¿Qué quieres conseguir? Cualquier detalle me ayuda a darte la mejor respuesta." required></textarea>
-          </label>
-          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" id="privacyCheck" name="privacidad" required style="margin-top:3px;accent-color:var(--af-pink)"><span style="font-size:12px;color:var(--af-mut3)">He leído y acepto la política de privacidad y tratamiento de datos deportivos.</span></label>
-          <button type="submit" class="btn-submit" style="width:100%">Continuar en WhatsApp</button>
-        </form>
-      </div>
+        <label class="form-label">¿Qué te interesa?
+          <select class="form-input" id="servicio" name="servicio">
+            <option value="">Selecciona un servicio</option>
+            <option value="entrenamiento">Tabla de entrenamiento</option>
+            <option value="nutricion">Plan nutricional</option>
+            <option value="pack">Pack integral online</option>
+            <option value="presencial">Sesiones presenciales</option>
+            <option value="bono">Bono 10 sesiones</option>
+            <option value="guias">Guías digitales</option>
+            <option value="material">Material</option>
+            <option value="consulta">Solo quiero consultar</option>
+          </select>
+        </label>
+        <label class="form-label">Cuéntame tu objetivo
+          <textarea class="form-input" id="mensaje" name="mensaje" placeholder="¿Qué quieres conseguir? Cualquier detalle me ayuda a darte la mejor respuesta." required></textarea>
+        </label>
+        <label class="form-check"><input type="checkbox" id="privacyCheck" name="privacidad" required /> <span>He leído y acepto la política de privacidad y tratamiento de datos deportivos.</span></label>
+        <button type="submit" class="btn-principal">Continuar en WhatsApp</button>
+      </form>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <a href="#" class="footer-brand">
-        <span class="footer-brand-name"><span class="pink">Ainhoa</span> Bikini Fitness</span>
-        <span class="footer-brand-sub">Asesora de entrenamiento y nutrición deportiva</span>
-      </a>
-      <ul class="footer-links">
+  <footer class="pie">
+    <div class="pie-inner">
+      <a href="#" class="pie-marca"><span class="firma"><span class="firma-ainhoa">Ainhoa</span> Bikini Fitness</span></a>
+      <p class="pie-sub">Asesora de entrenamiento y nutrición deportiva</p>
+      <ul class="pie-enlaces">
         <li><a href="#sobre">Sobre mí</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#metodo">Método</a></li>
@@ -666,11 +545,13 @@
         <li><a href="#recomendados">Extras</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <p class="footer-copy">© 2026 Ainhoa Bikini Fitness. Todos los derechos reservados.</p>
+      <p class="pie-copy">© 2026 Ainhoa Bikini Fitness. Todos los derechos reservados.</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/gsap-animations.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/escena.js"></script>
 </body>
 </html>
