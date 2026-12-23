@@ -146,9 +146,37 @@ html:not(.js) .theme-toggle { display: none; }
 .btn-secundario { color: var(--es-tinta); box-shadow: inset 0 0 0 1px var(--es-plata); }
 .btn-secundario:hover { color: var(--es-tinta); box-shadow: inset 0 0 0 2px var(--es-tinta); }
 
+/* ─── LUZ DE ESCENARIO ─────────────── */
+/* Solo en portada, frase y packs. El grano rompe los anillos del degradado. */
+.luz { position: absolute; inset: 0; pointer-events: none; }
+.luz::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--luz-fuerza);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"), #E2348F;
+  --caida: #000, rgba(0, 0, 0, 0.78) 18%, rgba(0, 0, 0, 0.5) 38%, rgba(0, 0, 0, 0.24) 58%, rgba(0, 0, 0, 0.07) 79%, transparent;
+  -webkit-mask-image: radial-gradient(var(--luz-forma), var(--caida));
+  mask-image: radial-gradient(var(--luz-forma), var(--caida));
+}
+:root { --luz-fuerza: 0.42; }
+[data-theme="light"] { --luz-fuerza: 0.18; }
+[data-theme="light"] .luz::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"), #E2348F; }
+.hero .luz { --luz-forma: 56% 92% at 74% 34%; }
+[data-theme="light"] .hero .luz { --luz-forma: 58% 88% at 24% 44%; }
+.filo .luz { --luz-forma: 62% 78% at 50% 42%; }
+[data-theme="light"] .filo { --luz-fuerza: 0.24; } /* esta sección es oscura en los dos modos */
+#tienda .luz { --luz-forma: 75% 900px at 50% 0; }
+@media (max-width: 900px) {
+  .hero .luz, [data-theme="light"] .hero .luz { --luz-forma: 115% 62% at 50% 36%; }
+  .filo .luz { --luz-forma: 110% 66% at 50% 44%; }
+  #tienda .luz { --luz-forma: 130% 760px at 50% 0; }
+}
+
 /* ─── PORTADA ──────────────────────── */
 .hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden; /* recorta solo el haz del foco, que es decorativo */
   background: var(--es-fondo);
   color: var(--es-tinta);
@@ -177,7 +205,7 @@ html:not(.js) .theme-toggle { display: none; }
 .hero-sub { margin-top: 10px; max-width: 30em; font-size: 17px; line-height: 1.65; color: var(--es-texto); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-.hero-foto { position: absolute; z-index: 1; top: 0; bottom: 0; right: clamp(0px, 2vw, 40px); aspect-ratio: 1194 / 1600; }
+.hero-foto { position: absolute; top: 0; bottom: 0; right: clamp(0px, 2vw, 40px); aspect-ratio: 1194 / 1600; }
 .hero-foto-marco { height: 100%; }
 .hero-foto-marco img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 
@@ -186,8 +214,8 @@ html:not(.js) .theme-toggle { display: none; }
 .hero-logo img { display: block; width: 100%; height: auto; }
 
 /* Oscura: la foto se funde con el escenario y el haz cae sobre ella.
-   El fondo sólido es la base que necesita "screen" para que el logo no muestre su recuadro. */
-[data-theme="dark"] .hero-foto { background: var(--es-fondo); }
+   .hero-foto no debe crear contexto de apilamiento (z-index, transform, opacity...):
+   el logo y el haz se mezclan con el fondo de la portada, y si no, se vería su recuadro. */
 [data-theme="dark"] .hero-foto-marco {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 76%, transparent), linear-gradient(#000 86%, transparent);
   -webkit-mask-composite: source-in;
@@ -384,6 +412,7 @@ section[id] { scroll-margin-top: 72px; }
 
 /* ─── FILOSOFÍA ────────────────────── */
 .filo {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -398,6 +427,8 @@ section[id] { scroll-margin-top: 72px; }
 .filo-frase { max-width: 7.2em; font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, min(20vw, 25svh), 250px); line-height: 0.92; text-wrap: balance; }
 .filo-sub { margin-top: 32px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--es-texto); }
 .filo-firma { margin-top: 12px; font-family: 'Allura', cursive; font-size: 52px; line-height: 1.2; color: var(--es-plata); }
+
+.filo > :not(.luz), #tienda .inner { position: relative; }
 
 /* ─── MÉTODO: una línea con 4 pasos ── */
 .metodo-cab { display: grid; grid-template-columns: 7fr 5fr; gap: 0 clamp(32px, 5vw, 72px); align-items: end; }
@@ -432,7 +463,7 @@ html:not(.js) :is(.reel-play, .reel-dur) { display: none; }
 @media (max-width: 700px) { .reels { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 
 /* ─── PACKS Y TIENDA ───────────────── */
-#tienda { border-top: 1px solid var(--es-linea); }
+#tienda { position: relative; border-top: 1px solid var(--es-linea); }
 .tienda-cab { max-width: 900px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 44px; border-bottom: 1px solid var(--es-linea); }
 .tab { min-height: 48px; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--es-texto); font: 600 17px 'Montserrat', system-ui, sans-serif; cursor: pointer; }
