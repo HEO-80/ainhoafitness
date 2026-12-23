@@ -7,7 +7,13 @@
   <meta property="og:title" content="Ainhoa Fitness | Entrenamiento &amp; Nutrición" />
   <meta property="og:description" content="Planes de entrenamiento y nutrición adaptados a ti. Sin dietas milagro ni rutinas imposibles. Solo método, constancia y resultados reales." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="img/af-logo-brillos-negro.jpg" />
+  <meta property="og:url" content="https://heo-80.github.io/ainhoafitness/" />
+  <meta property="og:image" content="https://heo-80.github.io/ainhoafitness/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Logo de Ainhoa Villalba · Bikini Fitness Master" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://heo-80.github.io/ainhoafitness/" />
   <title>Ainhoa Fitness | Entrenamiento & Nutrición</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -115,7 +121,7 @@
       <div class="center reveal">
         <img src="img/af-horse.png" alt="" class="comp-horse" loading="lazy" />
         <p class="eyebrow">Competición</p>
-        <h2 class="sec-title">Campeona<span class="comp-title-cursive">Bikini Fitness</span></h2>
+        <h2 class="sec-title">Campeona <span class="comp-title-cursive">Bikini Fitness</span></h2>
         <p class="sec-desc">Competir en campeonatos de culturismo es la satisfacción de dar tu 100%, de ver hasta dónde eres capaz de llegar, superar tus límites y demostrarte a ti misma que <strong style="font-weight:800;letter-spacing:0.04em;color:var(--af-pink)">TODO ESFUERZO TIENE SU RECOMPENSA.</strong></p>
       </div>
       <div class="comp-gallery">
@@ -214,21 +220,17 @@
       </div>
     </div>
 
-    <!-- VIDEOS (inside método section) -->
-    <div class="sec-videos">
+    <!-- VIDEOS (dentro de método). Oculta hasta que algún data-yt tenga un ID real: main.js la muestra. -->
+    <div class="sec-videos" id="videos" hidden>
       <div class="inner-narrow">
         <div class="vid-header">
           <div class="vid-header-text reveal">
             <p class="eyebrow">En vídeo</p>
-            <h3 class="vid-title">Mira cómo se entrena y qué dicen ellas</h3>
-          </div>
-          <div class="tabs reveal" role="tablist" aria-label="Categorías de vídeos">
-            <button class="tab" type="button" role="tab" id="tab-ejercicios" aria-controls="panel-ejercicios" aria-selected="true">Ejercicios</button>
-            <button class="tab" type="button" role="tab" id="tab-testimonios" aria-controls="panel-testimonios" aria-selected="false" tabindex="-1">Testimonios</button>
+            <h3 class="vid-title">Mira cómo se entrena</h3>
           </div>
         </div>
 
-        <div class="tab-panel" id="panel-ejercicios" role="tabpanel" aria-labelledby="tab-ejercicios">
+        <div>
           <div class="reels">
             <article class="reel reveal">
               <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_5" data-title="Press militar" aria-label="Reproducir vídeo: Press militar">
@@ -289,64 +291,6 @@
           </div>
         </div>
 
-        <!-- TODO: pedir permiso escrito a cada clienta antes de publicar su testimonio. -->
-        <div class="tab-panel" id="panel-testimonios" role="tabpanel" aria-labelledby="tab-testimonios" hidden>
-          <div class="reels">
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_7" data-title="Testimonio de Marta G." aria-label="Reproducir vídeo: Testimonio de Marta G.">
-                <div class="reel-thumb">
-                  <span class="reel-ph">Miniatura<br />del vídeo</span>
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">1:12</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">−12 kg en 7 meses</div>
-                  <div class="reel-name">Marta G.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_8" data-title="Testimonio de Lucía R." aria-label="Reproducir vídeo: Testimonio de Lucía R.">
-                <div class="reel-thumb">
-                  <span class="reel-ph">Miniatura<br />del vídeo</span>
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">0:58</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Fuerza +40%</div>
-                  <div class="reel-name">Lucía R.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_9" data-title="Testimonio de Elena V." aria-label="Reproducir vídeo: Testimonio de Elena V.">
-                <div class="reel-thumb">
-                  <span class="reel-ph">Miniatura<br />del vídeo</span>
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">1:24</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Primera competición</div>
-                  <div class="reel-name">Elena V.</div>
-                </div>
-              </button>
-            </article>
-            <article class="reel reveal">
-              <button class="reel-btn" type="button" data-yt="REEMPLAZAR_YT_10" data-title="Testimonio de Sara M." aria-label="Reproducir vídeo: Testimonio de Sara M.">
-                <div class="reel-thumb">
-                  <span class="reel-ph">Miniatura<br />del vídeo</span>
-                  <div class="reel-play-icon"><span class="reel-play-circle">▶</span></div>
-                  <span class="reel-dur">1:03</span>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-tag">Rutina sostenible</div>
-                  <div class="reel-name">Sara M.</div>
-                </div>
-              </button>
-            </article>
-          </div>
-          <p style="max-width:660px;margin:2.5rem auto 0;text-align:center;font-size:13px;color:var(--af-mut3)">Cada testimonio se publica con el permiso escrito de la clienta.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -588,7 +532,7 @@
       </div>
 
       <div class="tab-panel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
-        <div class="recs-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="recs-grid">
           <div class="rec-card af-glow-card reveal">
             <div class="rec-card-img"><img src="img/rec-proteina.png" alt="Proteína Whey" loading="lazy" /></div>
             <div class="rec-card-body">
@@ -700,11 +644,8 @@
           <label class="form-label">Cuéntame tu objetivo
             <textarea class="form-input" id="mensaje" name="mensaje" placeholder="¿Qué quieres conseguir? Cualquier detalle me ayuda a darte la mejor respuesta." required></textarea>
           </label>
-          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" id="privacyCheck" style="margin-top:3px;accent-color:var(--af-pink)"><span style="font-size:12px;color:var(--af-mut3)">He leído y acepto la política de privacidad y tratamiento de datos deportivos.</span></label>
-          <button type="submit" class="btn-submit" style="width:100%">Enviar mensaje</button>
-          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
-            ¡Mensaje enviado! Te respondo en menos de 24 horas.
-          </div>
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" id="privacyCheck" name="privacidad" required style="margin-top:3px;accent-color:var(--af-pink)"><span style="font-size:12px;color:var(--af-mut3)">He leído y acepto la política de privacidad y tratamiento de datos deportivos.</span></label>
+          <button type="submit" class="btn-submit" style="width:100%">Continuar en WhatsApp</button>
         </form>
       </div>
     </div>

@@ -40,14 +40,23 @@
     a.addEventListener('click', function() { headerNav.classList.remove('open'); });
   });
 
-  // Contact form (demo)
+  // Contact form: opens WhatsApp with the message already written
   document.getElementById('contactForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    document.getElementById('formSuccess').style.display = 'block';
-    this.reset();
-    setTimeout(function() {
-      document.getElementById('formSuccess').style.display = 'none';
-    }, 5000);
+    var f = this.elements;
+    var servicio = f.servicio.value ? f.servicio.options[f.servicio.selectedIndex].text : 'Sin especificar';
+    var texto = [
+      'Hola Ainhoa, vengo de la web.',
+      '',
+      'Nombre: ' + f.nombre.value.trim(),
+      'Email: ' + f.email.value.trim(),
+      'Servicio: ' + servicio,
+      'Mensaje: ' + f.mensaje.value.trim()
+    ].join('\n');
+    var url = 'https://wa.me/34626582377?text=' + encodeURIComponent(texto);
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = url; // popup blocked
   });
 
   // IMC calculator (live)
@@ -78,7 +87,7 @@
   if (imcPesoEl) imcPesoEl.addEventListener('input', calcIMC);
   if (imcAltEl) imcAltEl.addEventListener('input', calcIMC);
 
-  // Accessible tabs (tienda and videos)
+  // Accessible tabs (tienda and extras)
   document.querySelectorAll('[role="tablist"]').forEach(function(list) {
     var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
     var select = function(tab) {
@@ -110,15 +119,21 @@
     });
   });
 
+  // Videos: drop cards without a real YouTube ID; show the section only if any card is left.
+  // Runs before gsap-animations.js, so GSAP never targets removed elements.
+  var videos = document.getElementById('videos');
+  if (videos) {
+    videos.querySelectorAll('.reel-btn').forEach(function(btn) {
+      if (!btn.dataset.yt || btn.dataset.yt.indexOf('REEMPLAZAR_') === 0) btn.closest('.reel').remove();
+    });
+    if (videos.querySelector('.reel')) videos.hidden = false;
+    else videos.remove();
+  }
+
   // Video facade: iframe created on click only
   document.querySelectorAll('.reel-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var id = btn.dataset.yt;
-      if (!id || id.indexOf('REEMPLAZAR_') === 0) {
-        var ph = btn.querySelector('.reel-ph');
-        if (ph) ph.textContent = 'Vídeo pendiente';
-        return;
-      }
       var frame = document.createElement('iframe');
       frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
       frame.title = btn.dataset.title || 'Vídeo';
