@@ -366,7 +366,6 @@ section[id] { scroll-margin-top: 72px; }
   grid-template-rows: 1fr auto;
 }
 .comp-texto { grid-row: 1; align-self: center; max-width: min(24em, 36%); font-size: 18px; line-height: 1.7; color: var(--es-texto); }
-.comp-texto strong { display: block; margin-top: 16px; font-weight: 700; color: var(--es-tinta); }
 .comp-title { grid-row: 2; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(84px, 10.6vw, 154px); line-height: 0.9; white-space: nowrap; }
 @media (max-width: 900px) {
   .comp-foto { position: relative; width: 100%; aspect-ratio: 4 / 5; }
@@ -397,7 +396,7 @@ section[id] { scroll-margin-top: 72px; }
   border-block: 1px solid var(--es-linea);
   text-align: center;
 }
-.filo-frase { max-width: 7.2em; font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, min(21vw, 25svh), 250px); line-height: 0.92; text-wrap: balance; }
+.filo-frase { max-width: 7.2em; font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, min(20vw, 25svh), 250px); line-height: 0.92; text-wrap: balance; }
 .filo-sub { margin-top: 32px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--es-texto); }
 .filo-firma { margin-top: 12px; font-family: 'Allura', cursive; font-size: 52px; line-height: 1.2; color: var(--es-plata); }
 
