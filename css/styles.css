@@ -386,14 +386,17 @@ section[id] { scroll-margin-top: 72px; }
   margin: 0 auto;
   padding: 72px clamp(20px, 5vw, 72px) 56px;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr auto auto;
 }
 .comp-texto { grid-row: 1; align-self: center; max-width: min(24em, 36%); font-size: 18px; line-height: 1.7; color: var(--es-texto); }
-.comp-title { grid-row: 2; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(84px, 10.6vw, 154px); line-height: 0.9; white-space: nowrap; }
+.comp-caballo { grid-row: 2; display: block; width: 88px; height: 88px; margin-bottom: 18px; border-radius: 50%; background: #000; box-shadow: 0 0 30px rgba(242, 46, 154, 0.3); transition: transform 0.3s ease, box-shadow 0.4s ease; }
+.comp-caballo:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 0 30px rgba(242, 46, 154, 0.45), 0 8px 28px rgba(242, 46, 154, 0.3), 0 18px 50px rgba(242, 46, 154, 0.15); }
+.comp-title { grid-row: 3; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(84px, 10.6vw, 154px); line-height: 0.9; white-space: nowrap; }
 @media (max-width: 900px) {
   .comp-foto { position: relative; width: 100%; aspect-ratio: 4 / 5; }
   .comp-foto::after { background: linear-gradient(0deg, #0A090B 2%, rgba(10, 9, 11, 0.7) 20%, rgba(10, 9, 11, 0) 42%); }
-  .comp-inner { display: block; min-height: 0; margin-top: -23vw; padding-top: 0; }
+  .comp-inner { display: block; min-height: 0; margin-top: calc(-23vw - 82px); padding-top: 0; }
+  .comp-caballo { width: 68px; height: 68px; margin-bottom: 14px; }
   .comp-title { font-size: 16.8vw; }
   .comp-title span { display: block; }
   .comp-texto { max-width: 34em; margin-top: 22px; font-size: 17px; }
