@@ -43,7 +43,7 @@ a { color: inherit; text-decoration: none; }
   --es-plata: #A9A6B0;
   --es-linea: #2A282E;
   --es-panel: #151418;
-  --es-precio: #EC5BAA;
+  --es-precio: #EC5BAA; /* precios y el nombre "Ainhoa" */
   --es-accion: #C22A7E;
   --es-accion-hover: #A31F68;
 }
@@ -82,7 +82,7 @@ header {
   color: var(--es-tinta);
 }
 .header-logo:hover { color: var(--es-tinta); }
-.logo-ainhoa { font-family: 'Allura', cursive; font-size: 38px; }
+.logo-ainhoa { font-family: 'Allura', cursive; font-size: 38px; color: var(--es-precio); }
 .logo-villalba { font-family: 'Bebas Neue', sans-serif; font-size: 25px; letter-spacing: 0.06em; }
 
 .header-nav {
@@ -319,7 +319,7 @@ section[id] { scroll-margin-top: 72px; }
   line-height: 0.95;
   text-wrap: balance;
 }
-.sec-title .nombre { font-family: 'Allura', cursive; font-size: 1.12em; line-height: 0.8; }
+.sec-title .nombre { font-family: 'Allura', cursive; font-size: 1.12em; line-height: 0.8; color: var(--es-precio); }
 .sec-desc { margin-top: 20px; max-width: 38em; font-size: 17px; line-height: 1.65; color: var(--es-texto); }
 .enlace { font-weight: 600; text-decoration: underline; text-decoration-color: var(--es-plata); text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .enlace:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
