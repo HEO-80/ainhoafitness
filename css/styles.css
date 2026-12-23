@@ -51,7 +51,7 @@ a { color: inherit; text-decoration: none; }
   --es-fondo: #F3F2F5;
   --es-tinta: #17141A;
   --es-texto: #48434E;
-  --es-plata: #6B6773;
+  --es-plata: #5F5B67;
   --es-linea: #CFCCD4;
   --es-panel: #FFFFFF;
   --es-precio: #C00F6B;
@@ -147,28 +147,54 @@ html:not(.js) .theme-toggle { display: none; }
 .btn-secundario:hover { color: var(--es-tinta); box-shadow: inset 0 0 0 2px var(--es-tinta); }
 
 /* ─── LUZ DE ESCENARIO ─────────────── */
-/* Solo en portada, frase y packs. El grano rompe los anillos del degradado. */
-.luz { position: absolute; inset: 0; pointer-events: none; }
-.luz::before {
+/* Degradado de fondo (::before) y orbe que flota despacio (::after), alternando de lado.
+   El grano fino rompe los anillos. La portada no lleva. */
+:root, .escena {
+  --luz: 0.3;
+  --orbe: 0.3;
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+[data-theme="light"] {
+  --luz: 0.13;
+  --orbe: 0.13;
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.sec { position: relative; }
+.luz { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.luz ~ :not(.comp-foto, .borde) { position: relative; }
+.luz::before, .luz::after, .foco {
   content: '';
   position: absolute;
-  inset: 0;
-  opacity: var(--luz-fuerza);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"), #E2348F;
+  background: var(--grano), #E2348F;
   --caida: #000, rgba(0, 0, 0, 0.78) 18%, rgba(0, 0, 0, 0.5) 38%, rgba(0, 0, 0, 0.24) 58%, rgba(0, 0, 0, 0.07) 79%, transparent;
-  -webkit-mask-image: radial-gradient(var(--luz-forma), var(--caida));
-  mask-image: radial-gradient(var(--luz-forma), var(--caida));
 }
-:root { --luz-fuerza: 0.42; }
-[data-theme="light"] { --luz-fuerza: 0.18; }
-[data-theme="light"] .luz::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.3 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"), #E2348F; }
-.filo .luz { --luz-forma: 62% 78% at 50% 42%; }
-[data-theme="light"] .filo { --luz-fuerza: 0.24; } /* esta sección es oscura en los dos modos */
-#tienda .luz { --luz-forma: 75% 900px at 50% 0; }
-@media (max-width: 900px) {
-  .filo .luz { --luz-forma: 110% 66% at 50% 44%; }
-  #tienda .luz { --luz-forma: 130% 760px at 50% 0; }
+.luz::before {
+  inset: 0;
+  opacity: var(--luz);
+  -webkit-mask-image: radial-gradient(62% 50% at var(--luz-en), var(--caida));
+  mask-image: radial-gradient(62% 50% at var(--luz-en), var(--caida));
 }
+.luz::after {
+  left: var(--orbe-x);
+  top: var(--orbe-y);
+  width: clamp(380px, 46vw, 680px);
+  aspect-ratio: 1;
+  margin: calc(clamp(380px, 46vw, 680px) / -2);
+  opacity: var(--orbe);
+  -webkit-mask-image: radial-gradient(closest-side, var(--caida));
+  mask-image: radial-gradient(closest-side, var(--caida));
+  animation: flotar 13s ease-in-out infinite alternate;
+}
+@keyframes flotar { from { transform: translate(-34px, 26px); } to { transform: translate(40px, -34px) scale(1.1); } }
+#sobre .luz { --luz-en: 20% 50%; --orbe-x: 84%; --orbe-y: 62%; }
+#competicion .luz { --luz-en: 24% 50%; --orbe-x: 12%; --orbe-y: 66%; }
+#servicios .luz { --luz-en: 74% 50%; --orbe-x: 16%; --orbe-y: 60%; }
+#filosofia .luz { --luz-en: 50% 48%; --orbe-x: 78%; --orbe-y: 60%; }
+#metodo .luz { --luz-en: 24% 50%; --orbe-x: 82%; --orbe-y: 50%; }
+#videos .luz { --luz-en: 80% 46%; --orbe-x: 14%; --orbe-y: 66%; }
+#tienda .luz { --luz-en: 26% 50%; --orbe-x: 80%; --orbe-y: 24%; }
+#recomendados .luz { --luz-en: 74% 50%; --orbe-x: 16%; --orbe-y: 58%; }
+#contacto .luz { --luz-en: 24% 50%; --orbe-x: 82%; --orbe-y: 52%; }
 
 /* ─── PORTADA ──────────────────────── */
 .hero {
@@ -372,12 +398,12 @@ section[id] { scroll-margin-top: 72px; }
 .comp { position: relative; overflow: hidden; background: var(--es-fondo); color: var(--es-tinta); }
 .comp-foto { position: absolute; inset: 0 0 0 auto; width: 58%; overflow: hidden; }
 .comp-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 25%; }
-/* Oscurece el borde y la base para que el título se lea encima de la foto */
-.comp-foto::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #0A090B, rgba(10, 9, 11, 0) 34%), linear-gradient(0deg, #0A090B 4%, rgba(10, 9, 11, 0.78) 22%, rgba(10, 9, 11, 0) 46%);
+/* La foto se funde por la izquierda y por abajo para que el título se lea encima */
+.comp-foto {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(0deg, transparent 4%, rgba(0, 0, 0, 0.22) 22%, #000 46%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(0deg, transparent 4%, rgba(0, 0, 0, 0.22) 22%, #000 46%);
+  mask-composite: intersect;
 }
 .comp-inner {
   position: relative;
@@ -394,7 +420,10 @@ section[id] { scroll-margin-top: 72px; }
 .comp-title { grid-row: 3; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(84px, 10.6vw, 154px); line-height: 0.9; white-space: nowrap; }
 @media (max-width: 900px) {
   .comp-foto { position: relative; width: 100%; aspect-ratio: 4 / 5; }
-  .comp-foto::after { background: linear-gradient(0deg, #0A090B 2%, rgba(10, 9, 11, 0.7) 20%, rgba(10, 9, 11, 0) 42%); }
+  .comp-foto {
+    -webkit-mask-image: linear-gradient(0deg, transparent 2%, rgba(0, 0, 0, 0.3) 20%, #000 42%);
+    mask-image: linear-gradient(0deg, transparent 2%, rgba(0, 0, 0, 0.3) 20%, #000 42%);
+  }
   .comp-inner { display: block; min-height: 0; margin-top: calc(-23vw - 82px); padding-top: 0; }
   .comp-caballo { width: 68px; height: 68px; margin-bottom: 14px; }
   .comp-title { font-size: 16.8vw; }
@@ -426,8 +455,6 @@ section[id] { scroll-margin-top: 72px; }
 .filo-frase { max-width: 7.2em; font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, min(20vw, 25svh), 250px); line-height: 0.92; text-wrap: balance; }
 .filo-sub { margin-top: 32px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; color: var(--es-texto); }
 .filo-firma { margin-top: 12px; font-family: 'Allura', cursive; font-size: 52px; line-height: 1.2; color: var(--es-plata); }
-
-.filo > :not(.luz), #tienda .inner { position: relative; }
 
 /* ─── MÉTODO: una línea con 4 pasos ── */
 .metodo-cab { display: grid; grid-template-columns: 7fr 5fr; gap: 0 clamp(32px, 5vw, 72px); align-items: end; }
@@ -465,7 +492,7 @@ html:not(.js) :is(.reel-play, .reel-dur) { display: none; }
 @media (max-width: 700px) { .reels { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 
 /* ─── PACKS Y TIENDA ───────────────── */
-#tienda { position: relative; border-top: 1px solid var(--es-linea); }
+#tienda { border-top: 1px solid var(--es-linea); }
 .tienda-cab { max-width: 900px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 44px; border-bottom: 1px solid var(--es-linea); }
 .tab { min-height: 48px; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--es-texto); font: 600 17px 'Montserrat', system-ui, sans-serif; cursor: pointer; }
