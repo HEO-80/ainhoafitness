@@ -1,12 +1,10 @@
-// Movimiento ligado al scroll en cuatro momentos: portada, competición, frase y método.
+// Movimiento ligado al scroll en tres momentos: competición, frase y método.
 // Es un añadido: sin GSAP o con prefers-reduced-motion, la página se ve completa y quieta.
 (function() {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  var html = document.documentElement;
   var SCRUB = 0.4;
-  function oscuro() { return html.getAttribute('data-theme') === 'dark'; }
 
   gsap.matchMedia().add({
     movimiento: '(prefers-reduced-motion: no-preference)',
@@ -14,17 +12,6 @@
   }, function(ctx) {
     if (!ctx.conditions.movimiento) return;
     var ancho = ctx.conditions.ancho;
-
-    // Portada: foto y titular a distinta velocidad; el foco se apaga
-    gsap.timeline({
-      defaults: { ease: 'none', duration: 1 },
-      scrollTrigger: { trigger: '.hero', start: 0, end: 'bottom top', scrub: SCRUB, invalidateOnRefresh: true }
-    })
-      // En móvil y en claro la foto sube, para no meterse debajo del texto
-      .to('.hero-foto-marco, .hero-haz, .hero-logo', { y: function() { return !ancho && !oscuro() ? -40 : 40; } }, 0)
-      .to('.hero-text', { y: ancho ? -110 : 0 }, 0)
-      .to('.hero-haz, .hero .luz', { opacity: 0, duration: 0.75 }, 0)
-      .to('.hero-foto-marco', { opacity: function() { return oscuro() ? 0.4 : 1; }, duration: 0.75 }, 0);
 
     // Competición: la foto se acerca y el título entra desde la izquierda
     gsap.fromTo('.comp-foto img', { scale: 1 }, {
@@ -65,5 +52,5 @@
 
   // Las fuentes y el cambio de tema mueven la página: se recalculan las posiciones
   if (document.fonts) document.fonts.ready.then(function() { ScrollTrigger.refresh(); });
-  new MutationObserver(function() { ScrollTrigger.refresh(); }).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(function() { ScrollTrigger.refresh(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();
